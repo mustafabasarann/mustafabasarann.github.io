@@ -77,17 +77,19 @@ export function HeroSection({
             </a>
             <a
               href="/cv/Mustafa_Basaran_CV_EN.pdf"
-              download="Mustafa_Basaran_CV_EN.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex min-h-[40px] items-center border border-[var(--fg)]/45 px-3 py-1.5 text-[var(--fg)] hover:border-[var(--accent-border)] hover:text-[var(--accent)] transition-colors"
             >
-              [CV: EN ↓]
+              [CV: EN ↗]
             </a>
             <a
               href="/cv/Mustafa_Basaran_CV_TR.pdf"
-              download="Mustafa_Basaran_CV_TR.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex min-h-[40px] items-center border border-[var(--fg)]/45 px-3 py-1.5 text-[var(--fg)] hover:border-[var(--accent-border)] hover:text-[var(--accent)] transition-colors"
             >
-              [CV: TR ↓]
+              [CV: TR ↗]
             </a>
             <button
               type="button"

@@ -108,7 +108,7 @@ export function TerminalOverlay({
         '  experience                  -> Print field experience summary',
         '  skills                      -> Print categorized technical stack',
         '  cat cv                      -> Print condensed CV summary',
-        '  cv [en|tr]                  -> Download EN or TR 1-page PDF resume',
+        '  cv [en|tr]                  -> Open EN or TR 1-page PDF resume in new tab',
         '  contact                     -> Show GitHub, LinkedIn & email',
         '  lang <en|tr>                -> Switch site language',
         '  crt <on|off>                -> Toggle subtle CRT scanlines',
@@ -162,13 +162,8 @@ export function TerminalOverlay({
       if (arg === 'en' || arg === 'tr') {
         const filename =
           arg === 'en' ? 'Mustafa_Basaran_CV_EN.pdf' : 'Mustafa_Basaran_CV_TR.pdf';
-        const link = document.createElement('a');
-        link.href = `/cv/${filename}`;
-        link.download = filename;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        output = `Downloading /cv/${filename} ...`;
+        window.open(`/cv/${filename}`, '_blank', 'noopener,noreferrer');
+        output = `Opened /cv/${filename} in a new tab.`;
       } else {
         output = [
           'AVAILABLE RESUME PDFs:',

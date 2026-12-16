@@ -69,17 +69,19 @@ export function FooterSection({ lang, onOpenCli }: FooterSectionProps) {
         <div className="flex flex-wrap items-center gap-3">
           <a
             href="/cv/Mustafa_Basaran_CV_EN.pdf"
-            download="Mustafa_Basaran_CV_EN.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             className="text-[var(--fg)] hover:text-[var(--accent)] transition-colors"
           >
-            [CV EN ↓]
+            [CV EN ↗]
           </a>
           <a
             href="/cv/Mustafa_Basaran_CV_TR.pdf"
-            download="Mustafa_Basaran_CV_TR.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             className="text-[var(--fg)] hover:text-[var(--accent)] transition-colors"
           >
-            [CV TR ↓]
+            [CV TR ↗]
           </a>
           <span className="hidden md:inline">{copy.builtWith}</span>
         </div>
