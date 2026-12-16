@@ -63,10 +63,26 @@ export function FooterSection({ lang, onOpenCli }: FooterSectionProps) {
         <div className="halftone-dots absolute inset-0 pointer-events-none" />
       </div>
 
-      {/* Copyright & terminal hint bar */}
+      {/* Copyright, CV downloads & terminal hint bar */}
       <div className="mt-4 border-t border-[var(--fg)]/20 pt-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-[var(--grey)] uppercase tracking-wider">
         <span>{copy.rights}</span>
-        <span>{copy.builtWith}</span>
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            href="/cv/Mustafa_Basaran_CV_EN.pdf"
+            download="Mustafa_Basaran_CV_EN.pdf"
+            className="text-[var(--fg)] hover:text-[var(--accent)] transition-colors"
+          >
+            [CV EN ↓]
+          </a>
+          <a
+            href="/cv/Mustafa_Basaran_CV_TR.pdf"
+            download="Mustafa_Basaran_CV_TR.pdf"
+            className="text-[var(--fg)] hover:text-[var(--accent)] transition-colors"
+          >
+            [CV TR ↓]
+          </a>
+          <span className="hidden md:inline">{copy.builtWith}</span>
+        </div>
       </div>
     </footer>
   );

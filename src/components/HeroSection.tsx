@@ -68,19 +68,33 @@ export function HeroSection({
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 text-xs uppercase tracking-wider">
+          <div className="flex flex-wrap items-center gap-2.5 text-xs uppercase tracking-wider">
             <a
               href="#projects"
               className="inline-flex min-h-[40px] items-center border border-[var(--accent-border)] bg-[var(--accent-dim)] px-3.5 py-1.5 font-bold text-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--bg)] accent-glow transition-colors"
             >
               [{UI_COPY[lang].nav.projects} ↓]
             </a>
+            <a
+              href="/cv/Mustafa_Basaran_CV_EN.pdf"
+              download="Mustafa_Basaran_CV_EN.pdf"
+              className="inline-flex min-h-[40px] items-center border border-[var(--fg)]/45 px-3 py-1.5 text-[var(--fg)] hover:border-[var(--accent-border)] hover:text-[var(--accent)] transition-colors"
+            >
+              [CV: EN ↓]
+            </a>
+            <a
+              href="/cv/Mustafa_Basaran_CV_TR.pdf"
+              download="Mustafa_Basaran_CV_TR.pdf"
+              className="inline-flex min-h-[40px] items-center border border-[var(--fg)]/45 px-3 py-1.5 text-[var(--fg)] hover:border-[var(--accent-border)] hover:text-[var(--accent)] transition-colors"
+            >
+              [CV: TR ↓]
+            </a>
             <button
               type="button"
               onClick={onOpenCli}
-              className="inline-flex min-h-[40px] items-center border border-[var(--fg)]/40 px-3.5 py-1.5 text-[var(--grey)] hover:border-[var(--accent-border)] hover:text-[var(--accent)] transition-colors"
+              className="inline-flex min-h-[40px] items-center border border-[var(--fg)]/35 px-3 py-1.5 text-[var(--grey)] hover:border-[var(--accent-border)] hover:text-[var(--accent)] transition-colors"
             >
-              [&gt;_ Terminal / Ctrl+K]
+              [&gt;_ Terminal]
             </button>
           </div>
         </div>

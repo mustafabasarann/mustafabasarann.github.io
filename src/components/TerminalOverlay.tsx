@@ -29,6 +29,7 @@ const COMMANDS = [
   'neofetch',
   'ls',
   'cat cv',
+  'cv',
   'projects',
   'open',
   'skills',
@@ -107,6 +108,7 @@ export function TerminalOverlay({
         '  experience                  -> Print field experience summary',
         '  skills                      -> Print categorized technical stack',
         '  cat cv                      -> Print condensed CV summary',
+        '  cv [en|tr]                  -> Download EN or TR 1-page PDF resume',
         '  contact                     -> Show GitHub, LinkedIn & email',
         '  lang <en|tr>                -> Switch site language',
         '  crt <on|off>                -> Toggle subtle CRT scanlines',
@@ -156,6 +158,24 @@ export function TerminalOverlay({
       ).join('\n');
     } else if (trimmed.toLowerCase() === 'cat cv') {
       output = `${PROFILE.name}\n${PROFILE.university[lang]} — ${PROFILE.degree[lang]} (GPA ${PROFILE.gpa})\n\n${PROFILE.bio[lang]}`;
+    } else if (cmd === 'cv') {
+      if (arg === 'en' || arg === 'tr') {
+        const filename =
+          arg === 'en' ? 'Mustafa_Basaran_CV_EN.pdf' : 'Mustafa_Basaran_CV_TR.pdf';
+        const link = document.createElement('a');
+        link.href = `/cv/${filename}`;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        output = `Downloading /cv/${filename} ...`;
+      } else {
+        output = [
+          'AVAILABLE RESUME PDFs:',
+          '  EN : https://mustafabasarann.github.io/cv/Mustafa_Basaran_CV_EN.pdf  (run "cv en")',
+          '  TR : https://mustafabasarann.github.io/cv/Mustafa_Basaran_CV_TR.pdf  (run "cv tr")',
+        ].join('\n');
+      }
     } else if (cmd === 'contact') {
       output = [
         `EMAIL    : ${PROFILE.email}`,
