@@ -12,17 +12,17 @@ export function FooterSection({ lang, onOpenCli }: FooterSectionProps) {
   return (
     <footer
       id="contact"
-      className="relative mx-auto w-full max-w-[1600px] px-4 md:px-6 pt-24 pb-10 overflow-hidden"
+      className="scroll-mt-16 mx-auto w-full max-w-[1160px] px-4 md:px-6 pt-8 pb-6 overflow-hidden"
     >
-      <div className="ascii-rule-double mb-14 opacity-60" />
+      <div className="ascii-rule-double mb-6 opacity-50" />
 
-      {/* 5 giant wrapping overlapping pixel-pill buttons (thenicholasong.com homage) */}
-      <div className="relative z-10 flex flex-wrap items-center gap-y-4">
+      {/* 5 overlapping pixel-pill buttons fitting cleanly on 1 desktop row */}
+      <div className="relative z-10 flex flex-wrap items-center gap-y-3">
         <a
           href={PROFILE.github}
           target="_blank"
           rel="noreferrer"
-          className="footer-pill text-3xl sm:text-5xl lg:text-6xl bg-[var(--bg)]"
+          className="footer-pill text-2xl sm:text-3xl lg:text-[2.45rem] bg-[var(--bg)]"
         >
           GITHUB
         </a>
@@ -30,44 +30,41 @@ export function FooterSection({ lang, onOpenCli }: FooterSectionProps) {
           href={PROFILE.linkedin}
           target="_blank"
           rel="noreferrer"
-          className="footer-pill text-3xl sm:text-5xl lg:text-6xl bg-[var(--bg)] sm:-ml-4"
+          className="footer-pill text-2xl sm:text-3xl lg:text-[2.45rem] bg-[var(--bg)] sm:-ml-3"
         >
           LINKEDIN
         </a>
         <a
           href={`mailto:${PROFILE.email}`}
-          className="footer-pill text-3xl sm:text-5xl lg:text-6xl bg-[var(--bg)] sm:-ml-4"
+          className="footer-pill text-2xl sm:text-3xl lg:text-[2.45rem] bg-[var(--bg)] sm:-ml-3"
         >
           EMAIL
         </a>
         <button
           type="button"
           onClick={onOpenCli}
-          className="footer-pill text-3xl sm:text-5xl lg:text-6xl bg-[var(--bg)] sm:-ml-4"
+          className="footer-pill text-2xl sm:text-3xl lg:text-[2.45rem] bg-[var(--bg)] sm:-ml-3"
         >
           {copy.cli}
         </button>
         <a
           href="#top"
-          className="footer-pill text-3xl sm:text-5xl lg:text-6xl bg-[var(--bg)] sm:-ml-4"
+          className="footer-pill text-2xl sm:text-3xl lg:text-[2.45rem] bg-[var(--bg)] sm:-ml-3"
         >
           {copy.top}
         </a>
       </div>
 
-      {/* Giant halftone BASARAN backdrop */}
-      <div
-        aria-hidden="true"
-        className="relative mt-10 select-none overflow-hidden"
-      >
-        <div className="font-pixel font-bold uppercase text-[clamp(4.4rem,20vw,18rem)] leading-[0.76] tracking-tight text-[var(--fg)] opacity-25">
+      {/* Subtle compact halftone BASARAN watermark */}
+      <div aria-hidden="true" className="relative mt-6 select-none overflow-hidden">
+        <div className="font-pixel font-bold uppercase text-[clamp(3.2rem,13vw,9.5rem)] leading-[0.8] tracking-tight text-[var(--fg)] opacity-15">
           BASARAN
         </div>
         <div className="halftone-dots absolute inset-0 pointer-events-none" />
       </div>
 
       {/* Copyright & terminal hint bar */}
-      <div className="mt-6 border-t border-[var(--fg)]/25 pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-[var(--grey)] uppercase tracking-wider">
+      <div className="mt-4 border-t border-[var(--fg)]/20 pt-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-[var(--grey)] uppercase tracking-wider">
         <span>{copy.rights}</span>
         <span>{copy.builtWith}</span>
       </div>

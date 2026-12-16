@@ -104,19 +104,19 @@ export function TerminalOverlay({
     if (cmd === 'help') {
       output = [
         'AVAILABLE COMMANDS:',
-        '  whoami                 -> Identity & current GTU status',
-        '  neofetch               -> ASCII emblem + system specifications',
-        '  ls                     -> List portfolio sections & archives',
-        '  projects               -> List all project dossiers & slugs',
-        '  open <slug>            -> Open project dossier modal (e.g. open kiray-air-defense)',
-        '  experience             -> Print field experience summary',
-        '  skills                 -> Print categorized technical stack',
-        '  cat cv                 -> Print condensed CV summary',
-        '  contact                -> Show GitHub, LinkedIn & email',
-        '  lang <en|tr>           -> Switch site language',
+        '  whoami                      -> Identity & current GTU status',
+        '  neofetch                    -> ASCII emblem + system specifications',
+        '  ls                          -> List portfolio sections & archives',
+        '  projects                    -> List all project dossiers & slugs',
+        '  open <slug>                 -> Open project dossier modal (e.g. open kiray-air-defense)',
+        '  experience                  -> Print field experience summary',
+        '  skills                      -> Print categorized technical stack',
+        '  cat cv                      -> Print condensed CV summary',
+        '  contact                     -> Show GitHub, LinkedIn & email',
+        '  lang <en|tr>                -> Switch site language',
         '  theme <classic|amber|green> -> Switch CRT phosphor palette',
-        '  crt <on|off>           -> Toggle CRT scanlines',
-        '  clear | exit           -> Clear terminal or close overlay',
+        '  crt <on|off>                -> Toggle subtle CRT scanlines',
+        '  clear | exit                -> Clear terminal or close overlay',
       ].join('\n');
     } else if (cmd === 'whoami') {
       output = `${PROFILE.name} (${PROFILE.handle}) — ${PROFILE.degree[lang]} @ ${PROFILE.university[lang]} | GPA ${PROFILE.gpa}`;
@@ -129,7 +129,7 @@ export function TerminalOverlay({
         ` |_|  |_|____/   FOCUS   : Multi-Agent AI / CV / Systems`,
         `                 LANGS   : ${PROFILE.languages[lang]}`,
         `                 THEME   : ${theme.toUpperCase()} | CRT:${crtEnabled ? 'ON' : 'OFF'}`,
-        `                 REPOS   : KIRAY2026 | MoneyFast | AgroAI | gtu-cse`,
+        `                 REPOS   : KIRAY2026 | MoneyFast | AgroAI | steelpipe | gtu-cse`,
       ].join('\n');
     } else if (cmd === 'ls') {
       output = [
@@ -242,6 +242,7 @@ export function TerminalOverlay({
 
   return (
     <div
+      data-lenis-prevent
       role="dialog"
       aria-modal="true"
       aria-label="Interactive CRT Terminal"
@@ -250,31 +251,34 @@ export function TerminalOverlay({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-4xl border-2 border-[var(--fg)] bg-[var(--bg)] shadow-[0_0_32px_var(--glow)] flex flex-col max-h-[82vh]"
+        className="w-full max-w-4xl border-2 border-[var(--fg)] bg-[var(--bg)] shadow-[0_0_24px_var(--glow)] flex flex-col max-h-[82vh]"
       >
         {/* Window bar */}
-        <div className="flex items-center justify-between border-b-2 border-[var(--fg)]/40 px-4 py-2 text-xs uppercase tracking-widest bg-[var(--bg-elevated)]">
+        <div className="flex items-center justify-between border-b border-[var(--fg)]/35 px-4 py-2 text-xs uppercase tracking-widest bg-[var(--bg-elevated)]">
           <span>TERMINAL // mustafa@gtu:~</span>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => runCommand('neofetch')}
-              className="border border-[var(--fg)]/40 px-2 py-0.5 hover:bg-[var(--grey)] hover:text-[var(--bg)]"
+              className="min-h-[38px] sm:min-h-[28px] border border-[var(--fg)]/40 px-2.5 py-0.5 hover:bg-[var(--grey)] hover:text-[var(--bg)]"
             >
               [neofetch]
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="bg-[var(--fg)] px-2 py-0.5 font-bold text-[var(--bg)] hover:bg-[var(--grey)]"
+              className="min-h-[38px] sm:min-h-[28px] bg-[var(--fg)] px-2.5 py-0.5 font-bold text-[var(--bg)] hover:bg-[var(--grey)]"
             >
               [ESC ×]
             </button>
           </div>
         </div>
 
-        {/* Scrollable output */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-3 text-xs sm:text-sm font-mono-ui">
+        {/* Scrollable output with native wheel scroll preserved */}
+        <div
+          data-lenis-prevent
+          className="flex-1 overflow-y-auto overscroll-contain p-4 space-y-3 text-xs sm:text-sm font-mono-ui"
+        >
           {logs.map((entry, idx) => (
             <div key={idx} className="space-y-1">
               {entry.cmd && (
@@ -294,7 +298,7 @@ export function TerminalOverlay({
         {/* Input prompt */}
         <form
           onSubmit={handleSubmit}
-          className="border-t-2 border-[var(--fg)]/40 px-4 py-2.5 flex items-center gap-2 text-xs sm:text-sm bg-[var(--bg-elevated)]"
+          className="border-t border-[var(--fg)]/35 px-4 py-2.5 flex items-center gap-2 text-xs sm:text-sm bg-[var(--bg-elevated)]"
         >
           <span className="font-bold shrink-0">mustafa@gtu:~$</span>
           <input
@@ -305,7 +309,7 @@ export function TerminalOverlay({
             onKeyDown={handleKeyDown}
             placeholder='type "help" or "open kiray-air-defense"...'
             aria-label="Terminal command input"
-            className="w-full bg-transparent text-[var(--fg)] placeholder:text-[var(--grey)]/70 focus:outline-none"
+            className="w-full bg-transparent text-[var(--fg)] placeholder:text-[var(--grey)]/70 focus:outline-none cursor-text"
           />
         </form>
       </div>

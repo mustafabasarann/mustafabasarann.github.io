@@ -208,7 +208,7 @@ export const UI_COPY: Record<
     projects: {
       backdropWord: 'PROJECTS',
       typeHeader: '>> Flagship Systems...',
-      subtitle: 'Select any horizontal bar to open full technical dossier & animated ASCII schematic',
+      subtitle: 'Select any project card to open full technical dossier & live ASCII schematic',
       openDossier: '[OPEN DOSSIER ↗]',
       privateTag: 'PRIVATE DATA / CASE STUDY',
     },
@@ -233,7 +233,7 @@ export const UI_COPY: Record<
       top: 'TOP ↑',
       cli: '>_ CLI',
       rights: '///// Mustafa Başaran © 2026 — Gebze Technical University //',
-      builtWith: 'ASCII/CRT TERMINAL EDITION [PRESS ` FOR CLI]',
+      builtWith: 'ASCII/CRT TERMINAL EDITION [CTRL+K FOR CLI]',
     },
   },
   tr: {
@@ -273,7 +273,7 @@ export const UI_COPY: Record<
     projects: {
       backdropWord: 'PROJELER',
       typeHeader: '>> Öne Çıkan Sistemler...',
-      subtitle: 'Teknik dosya ve canlı ASCII şeması için herhangi bir satıra tıklayın',
+      subtitle: 'Teknik dosya ve canlı ASCII şeması için herhangi bir projeye tıklayın',
       openDossier: '[DOSYAYI AÇ ↗]',
       privateTag: 'ÖZEL VERİ / VAKA ANALİZİ',
     },
@@ -298,7 +298,7 @@ export const UI_COPY: Record<
       top: 'BAŞA ↑',
       cli: '>_ CLI',
       rights: '///// Mustafa Başaran © 2026 — Gebze Teknik Üniversitesi //',
-      builtWith: 'ASCII/CRT TERMİNAL SÜRÜMÜ [CLI İÇİN ` TUŞUNA BAS]',
+      builtWith: 'ASCII/CRT TERMİNAL SÜRÜMÜ [CLI İÇİN CTRL+K]',
     },
   },
 };
@@ -643,11 +643,11 @@ export const PROJECTS: ProjectDossier[] = [
     highlights: {
       en: [
         'Eliminates rural connectivity dependency by running multimodal reasoning directly on edge compute.',
-        'Open-source collaborative organization repository (`AgroAI-Systems`) with community stars & forks.',
+        'Open-source collaborative organization repository (AgroAI-Systems) with community stars & forks.',
       ],
       tr: [
         'Çok-kipli muhakemeyi doğrudan uç donanımda çalıştırarak kırsal bağlantı bağımlılığını ortadan kaldırır.',
-        'Açık kaynaklı ortak organizasyon deposu (`AgroAI-Systems`).',
+        'Açık kaynaklı ortak organizasyon deposu (AgroAI-Systems).',
       ],
     },
     metrics: [
@@ -697,11 +697,11 @@ export const PROJECTS: ProjectDossier[] = [
     },
     highlights: {
       en: [
-        'Strict read-only raw Excel pipeline (`1505 Raporu.xlsx`) covering 25 steel grades.',
+        'Strict read-only raw Excel pipeline (1505 Raporu.xlsx) covering 25 steel grades.',
         'Full pytest verification suite asserting schema, IIW Ceq formula, zero group overlap, and artifact integrity.',
       ],
       tr: [
-        '25 farklı sac kalitesini kapsayan salt-okunur ham veri akışı (`1505 Raporu.xlsx`).',
+        '25 farklı sac kalitesini kapsayan salt-okunur ham veri akışı (1505 Raporu.xlsx).',
         'Şema, IIW Ceq, sızıntısızlık ve anomali testlerini doğrulayan kapsamlı pytest paketi.',
       ],
     },
@@ -738,26 +738,26 @@ export const PROJECTS: ProjectDossier[] = [
     },
     architecture: {
       en: [
-        'Lexical Analyzer (`lexer.py`): Tokenizes domain keywords, typed literals, and block delimiters with line/column tracking.',
-        'Recursive-Descent Parser (`parser.py`) & `ast_nodes.py`: Builds a strongly typed AST for recipe programs and procedures.',
-        'Static Type Checker (`type_checker.py`): Enforces Ingredient typing, quantity constraints, and scope safety before execution.',
-        'Tree-Walking Interpreter (`interpreter.py`): Executes scaling, substitutions, and control flow deterministically.',
+        'Lexical Analyzer (lexer.py): Tokenizes domain keywords, typed literals, and block delimiters with line/column tracking.',
+        'Recursive-Descent Parser (parser.py) & ast_nodes.py: Builds a strongly typed AST for recipe programs and procedures.',
+        'Static Type Checker (type_checker.py): Enforces Ingredient typing, quantity constraints, and scope safety before execution.',
+        'Tree-Walking Interpreter (interpreter.py): Executes scaling, substitutions, and control flow deterministically.',
       ],
       tr: [
-        'Sözcüksel Analiz (`lexer.py`): Anahtar kelimeleri, tipli sabitleri ve blok belirteçlerini satır/sütun takibiyle ayrıştırır.',
-        'Recursive-Descent Parser (`parser.py`) & `ast_nodes.py`: Tarif programları ve yordamlar için tipli AST üretir.',
-        'Statik Tip Denetleyici (`type_checker.py`): Çalıştırma öncesi Ingredient tiplerini ve kapsam kurallarını doğrular.',
-        'Yorumlayıcı (`interpreter.py`): Ölçekleme, ikame ve kontrol akışını deterministik şekilde yürütür.',
+        'Sözcüksel Analiz (lexer.py): Anahtar kelimeleri, tipli sabitleri ve blok belirteçlerini satır/sütun takibiyle ayrıştırır.',
+        'Recursive-Descent Parser (parser.py) & ast_nodes.py: Tarif programları ve yordamlar için tipli AST üretir.',
+        'Statik Tip Denetleyici (type_checker.py): Çalıştırma öncesi Ingredient tiplerini ve kapsam kurallarını doğrular.',
+        'Yorumlayıcı (interpreter.py): Ölçekleme, ikame ve kontrol akışını deterministik şekilde yürütür.',
       ],
     },
     highlights: {
       en: [
         'Includes formal 5-deliverable academic specification (lexical grammar, BNF, static/dynamic semantics).',
-        'Verified with progressive `.rl` test programs (`v1.rl`–`v3.rl`) plus negative static type-error suite (`type_error.rl`).',
+        'Verified with progressive .rl test programs (v1.rl–v3.rl) plus negative static type-error suite (type_error.rl).',
       ],
       tr: [
         'Sözcüksel dilbilgisi, BNF, statik/dinamik semantik içeren 5 bölümlü resmi tasarım dokümantasyonu.',
-        '`v1.rl`–`v3.rl` programları ve `type_error.rl` hata yakalama senaryolarıyla doğrulanmıştır.',
+        'v1.rl–v3.rl programları ve type_error.rl hata yakalama senaryolarıyla doğrulanmıştır.',
       ],
     },
     metrics: [
@@ -788,30 +788,30 @@ export const PROJECTS: ProjectDossier[] = [
     categoryLabel: { en: 'SYSTEMS / C', tr: 'SİSTEM / C' },
     featuredOnSpine: true,
     summary: {
-      en: 'A low-level C11 systems programming suite featuring an event-driven TCP+UDP Stock Exchange (`ServerTrd`, `trader`, `analyst`, `ticker`) built strictly with single-threaded `select()` multiplexing, alongside a POSIX Shared-Memory Log Analyzer (`HW4`) and Multi-Process Synchronized Elevator (`HW3`).',
-      tr: 'Tamamen tek iş parçacıklı `select()` çoklamasıyla yazılmış TCP+UDP Borsa Simülatörü (`ServerTrd`, `trader`, `analyst`, `ticker`) ile birlikte POSIX Paylaşımlı Bellek Log Analizörü (`HW4`) ve Çok Süreçli Asansör Senkronizasyonu (`HW3`) projeleri.',
+      en: 'A low-level C11 systems programming suite featuring an event-driven TCP+UDP Stock Exchange (ServerTrd, trader, analyst, ticker) built strictly with single-threaded select() multiplexing, alongside a POSIX Shared-Memory Log Analyzer (HW4) and Multi-Process Synchronized Elevator (HW3).',
+      tr: 'Tamamen tek iş parçacıklı select() çoklamasıyla yazılmış TCP+UDP Borsa Simülatörü (ServerTrd, trader, analyst, ticker) ile birlikte POSIX Paylaşımlı Bellek Log Analizörü (HW4) ve Çok Süreçli Asansör Senkronizasyonu (HW3) projeleri.',
     },
     architecture: {
       en: [
-        'Exchange Server (`ServerTrd.c`): Non-blocking TCP client handling + UDP price broadcast via `select()` with zero threads.',
+        'Exchange Server (ServerTrd.c): Non-blocking TCP client handling + UDP price broadcast via select() with zero threads.',
         'Partial I/O Framing: Per-client 512-byte line buffers guaranteeing safe split/coalesced TCP packet reconstruction.',
-        'Clients: `trader` (BUY/SELL/PORTFOLIO), `analyst` (read-only PRICE/REPORT/LIST), and `ticker` (UDP broadcast receiver).',
+        'Clients: trader (BUY/SELL/PORTFOLIO), analyst (read-only PRICE/REPORT/LIST), and ticker (UDP broadcast receiver).',
         'HW4 Parallel Log Analyzer: Watchdog, dispatcher, readers, analyzers & aggregator communicating over POSIX shared memory + semaphores.',
       ],
       tr: [
-        'Borsa Sunucusu (`ServerTrd.c`): Thread kullanmadan yalnızca `select()` ile eşzamanlı TCP istemci ve UDP fiyat yayını yönetimi.',
+        'Borsa Sunucusu (ServerTrd.c): Thread kullanmadan yalnızca select() ile eşzamanlı TCP istemci ve UDP fiyat yayını yönetimi.',
         'Parçalı G/Ç Tamponlama: İstemci başına 512 baytlık satır tamponları ile bölünmüş/birleşmiş TCP paketlerinin güvenli işlenmesi.',
-        'İstemciler: `trader` (BUY/SELL/PORTFOLIO), `analyst` (salt-okunur PRICE/REPORT/LIST) ve `ticker` (UDP alıcısı).',
+        'İstemciler: trader (BUY/SELL/PORTFOLIO), analyst (salt-okunur PRICE/REPORT/LIST) ve ticker (UDP alıcısı).',
         'HW4 Paralel Log Analizörü: POSIX paylaşımlı bellek ve semaforlar üzerinden haberleşen watchdog, dispatcher, reader ve aggregator süreçleri.',
       ],
     },
     highlights: {
       en: [
-        'Compiles cleanly under strict `gcc -Wall -Wextra -std=c11` with zero warnings.',
+        'Compiles cleanly under strict gcc -Wall -Wextra -std=c11 with zero warnings.',
         'Includes multi-process IPC, custom memory synchronization, and graceful signal handling.',
       ],
       tr: [
-        '`gcc -Wall -Wextra -std=c11` altında sıfır uyarı ile derlenir.',
+        'gcc -Wall -Wextra -std=c11 altında sıfır uyarı ile derlenir.',
         'Çok süreçli IPC, bellek senkronizasyonu ve güvenli sinyal yakalama içerir.',
       ],
     },
@@ -1009,8 +1009,8 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
       tr: 'MIPS Assembly & Gauss-Seidel Sayısal Çözücüler',
     },
     excerpt: {
-      en: 'Computer Organization assembly programming (`assignment1.asm`) paired with MAT 214 iterative Gauss-Seidel numerical analysis scripts and convergence reports in Python.',
-      tr: 'Bilgisayar Organizasyonu MIPS assembly (`assignment1.asm`) ile MAT 214 Gauss-Seidel yakınsama analizleri ve Python çözücüleri.',
+      en: 'Computer Organization assembly programming (assignment1.asm) paired with MAT 214 iterative Gauss-Seidel numerical analysis scripts and convergence reports in Python.',
+      tr: 'Bilgisayar Organizasyonu MIPS assembly (assignment1.asm) ile MAT 214 Gauss-Seidel yakınsama analizleri ve Python çözücüleri.',
     },
     category: 'coursework',
     tags: ['MIPS', 'Python', 'Numerical'],
@@ -1025,7 +1025,7 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
       tr: 'C Dilinde Codeforces Algoritma Çözümleri',
     },
     excerpt: {
-      en: 'Minimal, fast algorithmic problem solutions written in pure C (`1A`, `4A`, `50A`, `71A`, `158A`, `231A`, `263A`, `282A`, `2132B`) focused on time and memory efficiency.',
+      en: 'Minimal, fast algorithmic problem solutions written in pure C (1A, 4A, 50A, 71A, 158A, 231A, 263A, 282A, 2132B) focused on time and memory efficiency.',
       tr: 'Zaman ve bellek verimliliğine odaklanan saf C ile yazılmış Codeforces algoritma çözümleri.',
     },
     category: 'systems-c',

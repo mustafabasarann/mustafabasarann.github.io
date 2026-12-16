@@ -1,6 +1,5 @@
 import type { Lang, ProjectDossier } from '../data/portfolioData';
 import { UI_COPY } from '../data/portfolioData';
-import { TypewriterHeading } from './TypewriterHeading';
 
 interface ProjectsSectionProps {
   lang: Lang;
@@ -20,85 +19,75 @@ export function ProjectsSection({
   return (
     <section
       id="projects"
-      className="relative mx-auto w-full max-w-[1600px] px-4 md:px-6 py-24 overflow-hidden"
+      className="scroll-mt-16 mx-auto w-full max-w-[1160px] px-4 md:px-6 py-8 md:py-10 overflow-hidden"
     >
-      <div className="ascii-rule-double mb-12 opacity-60" />
+      <div className="ascii-rule-double mb-6 opacity-50" />
 
-      {/* Giant Halftone PROJECTS Backdrop (Nicholas Ong BOOKS section homage) */}
-      <div className="relative mb-12">
+      {/* Compact Halftone PROJECTS Backdrop */}
+      <div className="relative mb-5">
         <div
           aria-hidden="true"
-          className="relative select-none overflow-hidden py-2"
+          className="relative select-none overflow-hidden py-0.5"
         >
-          <div className="font-pixel font-bold uppercase text-[clamp(4rem,17vw,15rem)] leading-[0.78] tracking-tight text-[var(--fg)] opacity-20">
+          <div className="font-pixel font-bold uppercase text-[clamp(2.8rem,8.5vw,6.8rem)] leading-[0.8] tracking-tight text-[var(--fg)] opacity-15">
             {copy.backdropWord}
           </div>
           <div className="halftone-dots absolute inset-0 pointer-events-none" />
         </div>
 
-        <div className="relative z-10 -mt-8 md:-mt-16 flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <TypewriterHeading
-            text={copy.typeHeader}
-            className="text-2xl md:text-4xl font-bold tracking-tight"
-          />
-          <p className="text-xs md:text-sm text-[var(--grey)] max-w-md">
-            {copy.subtitle}
-          </p>
+        <div className="relative z-10 -mt-4 md:-mt-7 flex flex-col md:flex-row md:items-end justify-between gap-2">
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
+            {copy.typeHeader}
+          </h2>
+          <p className="text-xs text-[var(--grey)] max-w-md">{copy.subtitle}</p>
         </div>
       </div>
 
-      {/* Stacked full-width horizontal outlined project bars */}
-      <div className="space-y-4">
-        {projects.map((proj, idx) => {
+      {/* Compact 2-column grid on desktop, single column on mobile */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        {projects.map((proj) => {
           const matchesSkill =
             !activeSkill ||
             proj.stack.some((s) => s.toLowerCase() === activeSkill.toLowerCase());
-          const tilt =
-            idx === 0 ? '-rotate-[1deg] md:ml-8' : idx === 1 ? 'rotate-[0.6deg] md:mr-8' : '';
 
           return (
             <button
               key={proj.slug}
               type="button"
               onClick={() => onSelectProject(proj.slug)}
-              className={`group w-full border-2 border-[var(--fg)] bg-[var(--bg)]/95 p-5 md:p-7 text-left spine-glow transition-all duration-300 hover:rotate-0 hover:bg-[var(--fg)] hover:text-[var(--bg)] ${tilt} ${
-                matchesSkill ? 'opacity-100' : 'opacity-40'
+              className={`group w-full border border-[var(--fg)]/40 bg-[var(--bg)] p-3.5 md:p-4 text-left flex flex-col justify-between gap-3 transition-all duration-200 hover:border-[var(--fg)] hover:bg-[var(--bg-elevated)] ${
+                matchesSkill ? 'opacity-100' : 'opacity-35'
               }`}
             >
-              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <div className="space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-widest opacity-75">
-                    <span>{proj.code}</span>
-                    <span>//</span>
-                    <span>{proj.categoryLabel[lang]}</span>
-                    <span>//</span>
-                    <span>{proj.year}</span>
-                    {proj.visibility === 'PRIVATE' && (
-                      <span className="border border-current px-1.5 py-0.2 text-[10px]">
-                        {copy.privateTag}
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="text-xl md:text-3xl font-bold uppercase tracking-tight">
-                    {proj.title[lang]}
-                  </h3>
-                  <p className="text-xs md:text-sm opacity-80 max-w-3xl">
-                    {proj.subtitle[lang]}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap lg:flex-col lg:items-end justify-between gap-2 shrink-0">
-                  <span className="text-xs md:text-sm font-bold uppercase tracking-wider bg-[var(--grey)] text-[var(--bg)] px-2.5 py-1 group-hover:bg-[var(--bg)] group-hover:text-[var(--fg)] transition-colors">
-                    {copy.openDossier}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2 text-[11px] uppercase tracking-widest text-[var(--grey)]">
+                  <span>
+                    {proj.code} // {proj.categoryLabel[lang]}
                   </span>
-                  <div className="flex flex-wrap gap-1 text-[10px] uppercase opacity-75">
-                    {proj.stack.slice(0, 4).map((t) => (
-                      <span key={t} className="border border-current/40 px-1.5 py-0.5">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
+                  <span>{proj.year}</span>
                 </div>
+                <h3 className="text-lg md:text-xl font-bold uppercase tracking-tight text-[var(--fg)]">
+                  {proj.title[lang]}
+                </h3>
+                <p className="text-xs text-[var(--fg-dim)] leading-relaxed line-clamp-2">
+                  {proj.subtitle[lang]}
+                </p>
+              </div>
+
+              <div className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--fg)]/15">
+                <div className="flex flex-wrap gap-1 text-[10px] uppercase text-[var(--grey)]">
+                  {proj.stack.slice(0, 4).map((t) => (
+                    <span
+                      key={t}
+                      className="border border-[var(--fg)]/20 px-1.5 py-0.5"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+                <span className="shrink-0 text-xs font-bold uppercase bg-[var(--grey)] text-[var(--bg)] px-2 py-1 group-hover:bg-[var(--fg)] transition-colors">
+                  {copy.openDossier}
+                </span>
               </div>
             </button>
           );

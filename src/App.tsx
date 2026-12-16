@@ -1,14 +1,12 @@
 import Lenis from 'lenis';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { ArchiveSection } from './components/ArchiveSection';
 import { CRTOverlay } from './components/CRTOverlay';
-import { CustomCursor } from './components/CustomCursor';
 import { ExperienceSection } from './components/ExperienceSection';
 import { FooterSection } from './components/FooterSection';
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
-import { Preloader } from './components/Preloader';
 import { ProjectDossierModal } from './components/ProjectDossierModal';
 import { ProjectsSection } from './components/ProjectsSection';
 import { TerminalOverlay } from './components/TerminalOverlay';
@@ -24,13 +22,12 @@ export function App() {
   const [cliOpen, setCliOpen] = useState(false);
   const [activeSkill, setActiveSkill] = useState<string | null>(null);
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
-  const [booted, setBooted] = useState(false);
+  const lenisRef = useRef<Lenis | null>(null);
 
   const spineProjects = PROJECTS.filter((p) => p.featuredOnSpine);
   const selectedProject =
     PROJECTS.find((p) => p.slug === selectedSlug) ?? null;
 
-  // Apply data-theme attribute to root element
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
@@ -39,9 +36,10 @@ export function App() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const lenis = new Lenis({
-      duration: 1.1,
+      duration: 1.0,
       smoothWheel: true,
     });
+    lenisRef.current = lenis;
     let raf = 0;
     const loop = (time: number) => {
       lenis.raf(time);
@@ -51,8 +49,24 @@ export function App() {
     return () => {
       cancelAnimationFrame(raf);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
+
+  // Freeze background Lenis + body scroll while Project Dossier or CLI Terminal is open
+  useEffect(() => {
+    const modalOpen = Boolean(selectedSlug || cliOpen);
+    if (modalOpen) {
+      lenisRef.current?.stop();
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+      lenisRef.current?.start();
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [selectedSlug, cliOpen]);
 
   // Sync URL hash for direct project dossier deep links (#project/slug)
   useEffect(() => {
@@ -105,15 +119,11 @@ export function App() {
 
   return (
     <div className="relative min-h-screen bg-[var(--bg)] text-[var(--fg)]">
-      {!booted && <Preloader onDone={() => setBooted(true)} />}
       <CRTOverlay enabled={crtEnabled} />
-      <CustomCursor />
 
       <Navbar
         lang={lang}
         onToggleLang={() => setLang((l) => (l === 'en' ? 'tr' : 'en'))}
-        crtEnabled={crtEnabled}
-        onToggleCrt={() => setCrtEnabled((v) => !v)}
         theme={theme}
         onCycleTheme={handleCycleTheme}
         onOpenCli={() => setCliOpen(true)}
@@ -124,6 +134,7 @@ export function App() {
           lang={lang}
           spineProjects={spineProjects}
           onSelectProject={handleSelectProject}
+          onOpenCli={() => setCliOpen(true)}
         />
 
         <AboutSection
@@ -142,7 +153,7 @@ export function App() {
           onSelectProject={handleSelectProject}
         />
 
-        <ArchiveSection lang={lang} onSelectProject={handleSelectProject} />
+        <ArchiveSection lang={lang} />
       </main>
 
       <FooterSection lang={lang} onOpenCli={() => setCliOpen(true)} />

@@ -6,12 +6,14 @@ interface HeroSectionProps {
   lang: Lang;
   spineProjects: ProjectDossier[];
   onSelectProject: (slug: string) => void;
+  onOpenCli: () => void;
 }
 
 export function HeroSection({
   lang,
   spineProjects,
   onSelectProject,
+  onOpenCli,
 }: HeroSectionProps) {
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
   const activeProject =
@@ -21,68 +23,75 @@ export function HeroSection({
   return (
     <section
       id="top"
-      className="relative min-h-[100svh] w-full pt-20 pb-10 px-4 md:px-6 flex flex-col justify-between overflow-hidden"
+      className="relative mx-auto w-full max-w-[1160px] px-4 md:px-6 pt-8 pb-10 flex flex-col justify-between min-h-[calc(100svh-3.5rem)]"
     >
-      {/* Top status bar */}
-      <div className="mx-auto w-full max-w-[1600px] flex flex-wrap items-center justify-between gap-2 text-xs uppercase tracking-[0.14em] text-[var(--grey)]">
+      {/* Top quiet status strip */}
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-[0.14em] text-[var(--grey)]">
         <span>{copy.subtitle}</span>
         <span>
           {PROFILE.location[lang]} // GPA {PROFILE.gpa}
         </span>
       </div>
 
-      {/* Main split: massive pixel wordmark left + 6 wireframe project spines right */}
-      <div className="mx-auto w-full max-w-[1600px] my-auto py-8 grid grid-cols-1 lg:grid-cols-12 items-end gap-8">
-        {/* Left: Massive pixel-block MUSTAFA BASARAN display typography */}
-        <div className="lg:col-span-6 relative z-10 select-none">
-          <div className="mb-4 inline-block border border-[var(--fg)]/40 px-2.5 py-1 text-xs uppercase tracking-widest text-[var(--fg-dim)]">
-            {PROFILE.focusTag[lang]}
+      {/* Main split: wordmark + concise intro left, 6 signature wireframe spines right */}
+      <div className="my-auto py-8 grid grid-cols-1 lg:grid-cols-12 items-end gap-8 lg:gap-10">
+        <div className="lg:col-span-6 space-y-5">
+          <div className="text-[11px] uppercase tracking-[0.18em] text-[var(--grey)]">
+            // {PROFILE.focusTag[lang]}
           </div>
 
-          <h1 className="font-pixel font-bold uppercase leading-[0.82] tracking-tight">
-            <span className="block text-[clamp(3.3rem,8.4vw,7.4rem)] text-[var(--fg)] drop-shadow-[3px_3px_0_var(--grey)]">
+          <h1 className="font-pixel font-bold uppercase leading-[0.84] tracking-tight">
+            <span className="block text-[clamp(3rem,6.8vw,5.4rem)] text-[var(--fg)] drop-shadow-[3px_3px_0_var(--grey)]">
               Mustafa
             </span>
-            <span className="block text-[clamp(3.6rem,9.5vw,8.6rem)] text-[var(--fg)] [text-shadow:4px_4px_0_rgba(148,148,149,0.45)]">
+            <span className="block text-[clamp(3.3rem,7.6vw,6.2rem)] text-[var(--fg)] [text-shadow:3px_3px_0_rgba(148,148,149,0.45)]">
               Başaran
             </span>
           </h1>
 
-          <p className="mt-5 max-w-xl text-sm md:text-base text-[var(--fg-dim)] leading-relaxed">
+          <p className="max-w-lg text-sm md:text-base text-[var(--fg-dim)] leading-relaxed">
             {PROFILE.headline[lang]}
           </p>
 
-          {/* Live spine telemetry readout bar */}
-          <div className="mt-6 border-2 border-[var(--fg)]/70 bg-[var(--bg)] p-3 text-xs uppercase tracking-wider spine-glow">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[var(--grey)]">
-              <span>
-                [{activeProject.code}] {activeProject.categoryLabel[lang]}
-              </span>
-              <span>{activeProject.year}</span>
-            </div>
-            <div className="mt-1 flex items-center justify-between gap-3">
-              <span className="font-bold text-[var(--fg)] truncate">
-                {activeProject.title[lang]}
-              </span>
-              <button
-                type="button"
-                onClick={() => onSelectProject(activeProject.slug)}
-                className="shrink-0 bg-[var(--grey)] px-2 py-0.5 font-bold text-[var(--bg)] hover:bg-[var(--fg)] transition-colors"
-              >
-                {copy.inspectCta} ↗
-              </button>
-            </div>
+          {/* Compact hairline telemetry preview line */}
+          <div className="flex flex-wrap items-center justify-between gap-2 border-y border-[var(--fg)]/25 py-2.5 text-xs">
+            <span className="truncate text-[var(--fg)]">
+              <span className="text-[var(--grey)] mr-2">[{activeProject.code}]</span>
+              <span className="font-bold">{activeProject.title[lang]}</span>
+            </span>
+            <button
+              type="button"
+              onClick={() => onSelectProject(activeProject.slug)}
+              className="shrink-0 bg-[var(--grey)] px-2 py-0.5 font-bold uppercase text-[var(--bg)] hover:bg-[var(--fg)] transition-colors"
+            >
+              {copy.inspectCta} ↗
+            </button>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 text-xs uppercase tracking-wider">
+            <a
+              href="#projects"
+              className="inline-flex min-h-[40px] items-center border border-[var(--fg)]/60 px-3.5 py-1.5 hover:bg-[var(--fg)] hover:text-[var(--bg)] transition-colors"
+            >
+              [{UI_COPY[lang].nav.projects} ↓]
+            </a>
+            <button
+              type="button"
+              onClick={onOpenCli}
+              className="inline-flex min-h-[40px] items-center border border-[var(--fg)]/40 px-3.5 py-1.5 text-[var(--grey)] hover:border-[var(--fg)] hover:text-[var(--fg)] transition-colors"
+            >
+              [&gt;_ Terminal / Ctrl+K]
+            </button>
           </div>
         </div>
 
-        {/* Right: 6 vertical 70vh wireframe book/project spines on desktop */}
+        {/* Right: 6 vertical wireframe project spines on desktop */}
         <div className="lg:col-span-6 flex flex-col items-end">
-          <p className="mb-3 hidden lg:block text-[11px] uppercase tracking-[0.16em] text-[var(--grey)]">
+          <p className="mb-2.5 hidden lg:block text-[10px] uppercase tracking-[0.16em] text-[var(--grey)]">
             {copy.telemetryHint}
           </p>
 
-          {/* Desktop vertical spines */}
-          <div className="hidden lg:flex items-end justify-end gap-3 xl:gap-4 h-[66vh] max-h-[600px] w-full pr-2">
+          <div className="hidden lg:flex items-end justify-end gap-3 h-[54vh] max-h-[480px] w-full pr-1">
             {spineProjects.map((proj, idx) => {
               const isHovered = hoveredSlug === proj.slug;
               const baseTilt = proj.spineTiltDeg ?? 0;
@@ -95,47 +104,46 @@ export function HeroSection({
                   onClick={() => onSelectProject(proj.slug)}
                   style={{
                     transform: isHovered
-                      ? 'rotate(0deg) translateY(-10px)'
+                      ? 'rotate(0deg) translateY(-8px)'
                       : `rotate(${baseTilt}deg)`,
                   }}
-                  className={`group relative h-full w-[58px] xl:w-[68px] border-2 border-[var(--fg)] bg-[var(--bg)]/95 spine-glow flex flex-col items-center justify-between py-4 px-1.5 transition-all duration-300 ${
+                  className={`relative h-full w-[54px] xl:w-[60px] border-2 border-[var(--fg)] bg-[var(--bg)]/95 spine-glow flex flex-col items-center justify-between py-3.5 px-1 transition-all duration-300 ${
                     isHovered
-                      ? 'bg-[var(--fg)] text-[var(--bg)] shadow-[0_0_24px_var(--glow)]'
+                      ? 'bg-[var(--fg)] text-[var(--bg)]'
                       : 'text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)]'
                   }`}
                   aria-label={`Inspect ${proj.title[lang]}`}
                 >
-                  <span className="text-[11px] font-bold tracking-widest opacity-80">
+                  <span className="text-[10px] font-bold tracking-widest opacity-80">
                     0{idx + 1}
                   </span>
 
-                  <span className="txt-sideways text-sm font-bold tracking-wider whitespace-nowrap overflow-hidden text-ellipsis max-h-[68%]">
+                  <span className="txt-sideways text-xs xl:text-sm font-bold tracking-wider whitespace-nowrap overflow-hidden text-ellipsis max-h-[68%]">
                     {proj.spineLabel}
                   </span>
 
-                  {/* Tiny pixel glyph badge at bottom of spine */}
-                  <span className="text-xs font-pixel font-bold border border-current px-1 leading-tight">
-                    {proj.visibility === 'PRIVATE' ? 'PVT' : 'SYS'}
+                  <span className="text-[10px] font-pixel font-bold border border-current px-1 leading-tight">
+                    SYS
                   </span>
                 </button>
               );
             })}
           </div>
 
-          {/* Mobile/Tablet compact interactive spine deck */}
+          {/* Mobile/Tablet compact interactive 2-col spine grid */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 w-full lg:hidden">
             {spineProjects.map((proj, idx) => (
               <button
                 key={proj.slug}
                 type="button"
                 onClick={() => onSelectProject(proj.slug)}
-                className="border-2 border-[var(--fg)] bg-[var(--bg)] p-3 text-left spine-glow hover:bg-[var(--fg)] hover:text-[var(--bg)] transition-colors"
+                className="min-h-[64px] border border-[var(--fg)]/70 bg-[var(--bg)] p-3 text-left hover:bg-[var(--fg)] hover:text-[var(--bg)] transition-colors"
               >
                 <div className="flex items-center justify-between text-[10px] opacity-75">
                   <span>0{idx + 1} // {proj.code}</span>
                   <span>↗</span>
                 </div>
-                <div className="mt-2 font-bold text-xs uppercase leading-snug">
+                <div className="mt-1.5 font-bold text-xs uppercase leading-snug">
                   {proj.spineLabel}
                 </div>
               </button>
@@ -144,10 +152,7 @@ export function HeroSection({
         </div>
       </div>
 
-      {/* Bottom ASCII rule */}
-      <div className="mx-auto w-full max-w-[1600px]">
-        <div className="ascii-rule-double opacity-60" />
-      </div>
+      <div className="ascii-rule-double opacity-50" />
     </section>
   );
 }

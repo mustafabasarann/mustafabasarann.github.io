@@ -7,16 +7,50 @@ export type PortraitMode = 'dither' | 'ascii' | 'halftone';
 interface DitherPortraitCanvasProps {
   lang: Lang;
   theme: ThemeMode;
-  compact?: boolean;
 }
+
+const THEME_PALETTE: Record<ThemeMode, { bg: string; fg: string }> = {
+  classic: { bg: '#16160e', fg: '#e4e4e4' },
+  amber: { bg: '#141008', fg: '#ffb84d' },
+  green: { bg: '#0b140d', fg: '#a8ff9e' },
+};
 
 const ASCII_RAMP = ' .:-=+*#%@';
 
-export function DitherPortraitCanvas({
-  lang,
-  theme,
-  compact = false,
-}: DitherPortraitCanvasProps) {
+/**
+ * Suppresses the bright uniform studio wall behind the subject so the portrait
+ * emerges cleanly out of the dark CRT canvas without white-wall glare.
+ */
+function shapePortraitLuminance(rawLum: number, nx: number, ny: number): number {
+  // Subject center sits roughly at (0.48, 0.56) in the cropped 840x1074 frame
+  const dx = (nx - 0.48) / 0.38;
+  const dy = (ny - 0.58) / 0.52;
+  const radial = Math.hypot(dx, dy);
+
+  // Detect bright uniform wall pixels outside the core face/shirt region
+  const isOuterWall = rawLum > 0.56 && radial > 0.58;
+  const isTopWall = rawLum > 0.58 && ny < 0.27 && Math.abs(nx - 0.46) > 0.17;
+
+  let v = (rawLum - 0.1) * 1.24;
+  v = Math.min(1, Math.max(0, v));
+
+  if (isOuterWall || isTopWall) {
+    const fade = Math.min(1, Math.max(0, (radial - 0.54) * 2.1));
+    // Fade bright wall down to subtle dark CRT texture rather than bright glare
+    v = v * (1 - fade * 0.88);
+  }
+
+  // Gentle vignette around outer canvas edges
+  const edgeDist = Math.hypot((nx - 0.5) * 1.4, (ny - 0.52) * 1.35);
+  if (edgeDist > 0.65) {
+    const vig = Math.max(0.08, 1 - (edgeDist - 0.65) * 1.45);
+    v *= vig;
+  }
+
+  return Math.min(1, Math.max(0, v));
+}
+
+export function DitherPortraitCanvas({ lang, theme }: DitherPortraitCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
   const mouseRef = useRef<{ x: number; y: number; active: boolean }>({
@@ -43,16 +77,13 @@ export function DitherPortraitCanvas({
     if (!ctx) return;
 
     const img = imgRef.current;
-    const styles = getComputedStyle(document.documentElement);
-    const fgColor = styles.getPropertyValue('--fg').trim() || '#e4e4e4';
-    const bgColor = styles.getPropertyValue('--bg').trim() || '#16160e';
+    const { bg: bgColor, fg: fgColor } = THEME_PALETTE[theme];
 
-    const W = compact ? 280 : 380;
+    const W = 320;
     const H = Math.round((img.height / img.width) * W);
     canvas.width = W;
     canvas.height = H;
 
-    // Offscreen sample canvas
     const off = document.createElement('canvas');
     const offCtx = off.getContext('2d');
     if (!offCtx) return;
@@ -68,7 +99,7 @@ export function DitherPortraitCanvas({
       const isHover = mouseRef.current.active;
 
       if (mode === 'dither') {
-        const scale = 2; // crisp pixel-block dithering
+        const scale = 2;
         const sw = Math.floor(W / scale);
         const sh = Math.floor(H / scale);
         off.width = sw;
@@ -80,22 +111,18 @@ export function DitherPortraitCanvas({
         for (let y = 0; y < sh; y++) {
           for (let x = 0; x < sw; x++) {
             const i = (y * sw + x) * 4;
-            let v = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
-            // Contrast curve tailored for warm dark editorial look
-            v = Math.min(1, Math.max(0, (v - 0.14) * 1.28));
+            const raw = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
+            let v = shapePortraitLuminance(raw, x / sw, y / sh);
             if (isHover) {
-              const dx = x * scale - mx;
-              const dy = y * scale - my;
-              const dist = Math.hypot(dx, dy);
-              if (dist < 64) {
-                v += Math.sin(dist * 0.25 - time * 0.012) * 0.18 * (1 - dist / 64);
+              const dist = Math.hypot(x * scale - mx, y * scale - my);
+              if (dist < 56) {
+                v += Math.sin(dist * 0.25 - time * 0.012) * 0.18 * (1 - dist / 56);
               }
             }
             lum[y * sw + x] = v;
           }
         }
 
-        // Floyd-Steinberg error diffusion
         ctx.fillStyle = fgColor;
         for (let y = 0; y < sh; y++) {
           for (let x = 0; x < sw; x++) {
@@ -131,15 +158,15 @@ export function DitherPortraitCanvas({
         for (let r = 0; r < rows; r++) {
           for (let c = 0; c < cols; c++) {
             const i = (r * cols + c) * 4;
-            let v = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
-            v = Math.min(1, Math.max(0, (v - 0.12) * 1.25));
+            const raw = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
+            const v = shapePortraitLuminance(raw, c / cols, r / rows);
             let charIdx = Math.floor(v * (ASCII_RAMP.length - 1));
             if (isHover) {
               const dist = Math.hypot(c * cellW - mx, r * cellH - my);
-              if (dist < 60) {
+              if (dist < 56) {
                 charIdx = Math.min(
                   ASCII_RAMP.length - 1,
-                  Math.max(1, Math.floor((charIdx + Math.sin(time * 0.015 + c + r) * 3))),
+                  Math.max(1, Math.floor(charIdx + Math.sin(time * 0.015 + c + r) * 3)),
                 );
               }
             }
@@ -150,7 +177,6 @@ export function DitherPortraitCanvas({
           }
         }
       } else {
-        // Halftone dot matrix
         const step = 6;
         const cols = Math.floor(W / step);
         const rows = Math.floor(H / step);
@@ -163,13 +189,13 @@ export function DitherPortraitCanvas({
         for (let r = 0; r < rows; r++) {
           for (let c = 0; c < cols; c++) {
             const i = (r * cols + c) * 4;
-            let v = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
-            v = Math.min(1, Math.max(0, (v - 0.1) * 1.2));
-            let radius = v * (step * 0.48);
+            const raw = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
+            const v = shapePortraitLuminance(raw, c / cols, r / rows);
+            let radius = v * (step * 0.46);
             if (isHover) {
               const dist = Math.hypot(c * step - mx, r * step - my);
-              if (dist < 70) {
-                radius = Math.min(step * 0.5, radius + (1 - dist / 70) * 1.1);
+              if (dist < 64) {
+                radius = Math.min(step * 0.5, radius + (1 - dist / 64) * 1.1);
               }
             }
             if (radius > 0.35) {
@@ -212,21 +238,21 @@ export function DitherPortraitCanvas({
       canvas.removeEventListener('mousemove', onMove);
       canvas.removeEventListener('mouseleave', onLeave);
     };
-  }, [loaded, mode, theme, compact]);
+  }, [loaded, mode, theme]);
 
   const labels = UI_COPY[lang].about.portraitModes;
 
   return (
-    <div className="relative border-2 border-[var(--fg)] bg-[var(--bg)] p-2 spine-glow">
-      <div className="mb-2 flex items-center justify-between gap-2 border-b border-[var(--fg)]/30 pb-1.5 text-[11px] uppercase tracking-wider">
-        <span className="text-[var(--grey)]">CAM_01 // MUSTAFA.RAW</span>
+    <div className="mx-auto lg:ml-auto lg:mr-0 w-full max-w-[320px] border border-[var(--fg)]/45 bg-[var(--bg)] p-2">
+      <div className="mb-2 flex items-center justify-between gap-1.5 border-b border-[var(--fg)]/20 pb-1.5 text-[11px] uppercase tracking-wider">
+        <span className="text-[var(--grey)]">CAM_01</span>
         <div className="flex items-center gap-1">
           {(['dither', 'ascii', 'halftone'] as PortraitMode[]).map((m) => (
             <button
               key={m}
               type="button"
               onClick={() => setMode(m)}
-              className={`px-1.5 py-0.5 transition-colors ${
+              className={`min-h-[38px] sm:min-h-[26px] px-2 py-0.5 transition-colors ${
                 mode === m
                   ? 'bg-[var(--fg)] text-[var(--bg)] font-bold'
                   : 'text-[var(--fg-dim)] hover:bg-[var(--grey)] hover:text-[var(--bg)]'
@@ -244,7 +270,7 @@ export function DitherPortraitCanvas({
       />
       <div className="mt-1.5 flex items-center justify-between text-[10px] text-[var(--grey)] uppercase">
         <span>MODE: {mode.toUpperCase()}</span>
-        <span>HOVER TO PERTURB FIELD</span>
+        <span>HOVER TO PERTURB</span>
       </div>
     </div>
   );
