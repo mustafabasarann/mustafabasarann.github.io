@@ -1,25 +1,17 @@
 import { Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import type { Lang, ThemeMode } from '../data/portfolioData';
+import type { Lang } from '../data/portfolioData';
 import { UI_COPY } from '../data/portfolioData';
 
 interface NavbarProps {
   lang: Lang;
   onToggleLang: () => void;
-  theme: ThemeMode;
-  onCycleTheme: () => void;
   onOpenCli: () => void;
 }
 
 const SECTION_IDS = ['about', 'experience', 'projects', 'archive', 'contact'];
 
-export function Navbar({
-  lang,
-  onToggleLang,
-  theme,
-  onCycleTheme,
-  onOpenCli,
-}: NavbarProps) {
+export function Navbar({ lang, onToggleLang, onOpenCli }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeHref, setActiveHref] = useState<string>('');
   const copy = UI_COPY[lang].nav;
@@ -104,7 +96,7 @@ export function Navbar({
           </a>
         </div>
 
-        {/* Streamlined 3 utility controls */}
+        {/* Streamlined 2 utility controls */}
         <div className="flex items-center gap-1.5 sm:gap-2 text-xs uppercase tracking-wider">
           <button
             type="button"
@@ -113,14 +105,6 @@ export function Navbar({
             className="min-h-[40px] sm:min-h-[30px] border border-[var(--fg)]/40 px-2.5 py-1 hover:border-[var(--accent-border)] hover:text-[var(--accent)] transition-colors"
           >
             [{lang === 'en' ? 'EN|tr' : 'en|TR'}]
-          </button>
-          <button
-            type="button"
-            onClick={onCycleTheme}
-            title="Cycle CRT phosphor theme"
-            className="hidden sm:inline-flex min-h-[30px] items-center border border-[var(--fg)]/40 px-2.5 py-1 hover:border-[var(--accent-border)] hover:text-[var(--accent)] transition-colors"
-          >
-            [{theme.toUpperCase()}]
           </button>
           <button
             type="button"
@@ -156,15 +140,6 @@ export function Navbar({
               </a>
             );
           })}
-          <div className="pt-2">
-            <button
-              type="button"
-              onClick={onCycleTheme}
-              className="min-h-[44px] border border-[var(--fg)]/45 px-3 text-xs uppercase hover:border-[var(--accent-border)] hover:text-[var(--accent)]"
-            >
-              [THEME: {theme.toUpperCase()}]
-            </button>
-          </div>
         </nav>
       )}
     </header>

@@ -1,5 +1,4 @@
 export type Lang = 'en' | 'tr';
-export type ThemeMode = 'classic' | 'amber' | 'green';
 
 export type ProjectCategory =
   | 'all'
@@ -125,7 +124,6 @@ export const UI_COPY: Record<
     about: {
       sectionTitle: string;
       typeHeader: string;
-      portraitModes: { dither: string; ascii: string; halftone: string };
       skillsHeading: string;
       skillsHint: string;
       clearFilter: string;
@@ -187,11 +185,6 @@ export const UI_COPY: Record<
     about: {
       sectionTitle: 'About',
       typeHeader: '>> Mustafa Başaran',
-      portraitModes: {
-        dither: 'DITHER',
-        ascii: 'ASCII',
-        halftone: 'HALFTONE',
-      },
       skillsHeading: '>> Interactive Skill Matrix',
       skillsHint: 'Click any skill to cross-filter Experience & Projects',
       clearFilter: 'CLEAR FILTER',
@@ -252,11 +245,6 @@ export const UI_COPY: Record<
     about: {
       sectionTitle: 'Hakkımda',
       typeHeader: '>> Mustafa Başaran',
-      portraitModes: {
-        dither: 'DITHER',
-        ascii: 'ASCII',
-        halftone: 'HALFTONE',
-      },
       skillsHeading: '>> İnteraktif Yetkinlik Matrisi',
       skillsHint: 'Deneyim ve Projeleri filtrelemek için bir yetkinliğe tıklayın',
       clearFilter: 'FİLTREYİ TEMİZLE',

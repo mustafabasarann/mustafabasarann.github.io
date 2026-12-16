@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
-:root,
-[data-theme="classic"] {
+:root {
   --bg: #16160e;
   --bg-elevated: #1c1c13;
   --fg: #e4e4e4;
@@ -13,26 +12,6 @@
   --accent-hover: #66F7FF;
   --accent-dim: rgba(0, 240, 255, 0.12);
   --accent-border: rgba(0, 240, 255, 0.35);
-}
-
-[data-theme="amber"] {
-  --bg: #141008;
-  --bg-elevated: #1b150b;
-  --fg: #ffb84d;
-  --fg-dim: rgba(255, 184, 77, 0.72);
-  --glow: rgba(255, 184, 77, 0.12);
-  --grey: rgba(217, 138, 43, 0.88);
-  --pill-hover: #b87624;
-}
-
-[data-theme="green"] {
-  --bg: #0b140d;
-  --bg-elevated: #101d13;
-  --fg: #a8ff9e;
-  --fg-dim: rgba(168, 255, 158, 0.72);
-  --glow: rgba(168, 255, 158, 0.12);
-  --grey: rgba(76, 185, 99, 0.88);
-  --pill-hover: #3d8f4f;
 }
 
 @layer base {

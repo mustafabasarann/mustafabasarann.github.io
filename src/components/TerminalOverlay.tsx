@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Lang, ThemeMode } from '../data/portfolioData';
+import type { Lang } from '../data/portfolioData';
 import {
   ARCHIVE_ITEMS,
   EXPERIENCES,
@@ -13,8 +13,6 @@ interface TerminalOverlayProps {
   onClose: () => void;
   lang: Lang;
   onSetLang: (l: Lang) => void;
-  theme: ThemeMode;
-  onSetTheme: (t: ThemeMode) => void;
   crtEnabled: boolean;
   onSetCrt: (v: boolean) => void;
   onOpenProject: (slug: string) => void;
@@ -37,7 +35,6 @@ const COMMANDS = [
   'experience',
   'contact',
   'lang',
-  'theme',
   'crt',
   'clear',
   'exit',
@@ -48,8 +45,6 @@ export function TerminalOverlay({
   onClose,
   lang,
   onSetLang,
-  theme,
-  onSetTheme,
   crtEnabled,
   onSetCrt,
   onOpenProject,
@@ -114,7 +109,6 @@ export function TerminalOverlay({
         '  cat cv                      -> Print condensed CV summary',
         '  contact                     -> Show GitHub, LinkedIn & email',
         '  lang <en|tr>                -> Switch site language',
-        '  theme <classic|amber|green> -> Switch CRT phosphor palette',
         '  crt <on|off>                -> Toggle subtle CRT scanlines',
         '  clear | exit                -> Clear terminal or close overlay',
       ].join('\n');
@@ -128,7 +122,7 @@ export function TerminalOverlay({
         ` | |  | | |_) |  GPA     : ${PROFILE.gpa}`,
         ` |_|  |_|____/   FOCUS   : Multi-Agent AI / CV / Systems`,
         `                 LANGS   : ${PROFILE.languages[lang]}`,
-        `                 THEME   : ${theme.toUpperCase()} | CRT:${crtEnabled ? 'ON' : 'OFF'}`,
+        `                 CRT     : ${crtEnabled ? 'ON' : 'OFF'}`,
         `                 REPOS   : KIRAY2026 | MoneyFast | AgroAI | steelpipe | gtu-cse`,
       ].join('\n');
     } else if (cmd === 'ls') {
@@ -175,13 +169,6 @@ export function TerminalOverlay({
         output = `Language set to ${arg.toUpperCase()}.`;
       } else {
         output = 'Usage: lang en | lang tr';
-      }
-    } else if (cmd === 'theme') {
-      if (arg === 'classic' || arg === 'amber' || arg === 'green') {
-        onSetTheme(arg);
-        output = `Phosphor theme switched to ${arg.toUpperCase()}.`;
-      } else {
-        output = 'Usage: theme classic | amber | green';
       }
     } else if (cmd === 'crt') {
       if (arg === 'on' || arg === 'off') {

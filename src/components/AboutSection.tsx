@@ -1,4 +1,4 @@
-import type { Lang, ThemeMode } from '../data/portfolioData';
+import type { Lang } from '../data/portfolioData';
 import {
   EXPERIENCES,
   PROFILE,
@@ -10,14 +10,12 @@ import { DitherPortraitCanvas } from './DitherPortraitCanvas';
 
 interface AboutSectionProps {
   lang: Lang;
-  theme: ThemeMode;
   activeSkill: string | null;
   onSelectSkill: (skill: string | null) => void;
 }
 
 export function AboutSection({
   lang,
-  theme,
   activeSkill,
   onSelectSkill,
 }: AboutSectionProps) {
@@ -144,9 +142,9 @@ export function AboutSection({
           </div>
         </div>
 
-        {/* Right sticky compact dithered/ASCII portrait */}
+        {/* Right sticky compact dithered portrait */}
         <div className="lg:col-span-5 lg:sticky lg:top-20">
-          <DitherPortraitCanvas lang={lang} theme={theme} />
+          <DitherPortraitCanvas />
         </div>
       </div>
     </section>

@@ -10,14 +10,11 @@ import { Navbar } from './components/Navbar';
 import { ProjectDossierModal } from './components/ProjectDossierModal';
 import { ProjectsSection } from './components/ProjectsSection';
 import { TerminalOverlay } from './components/TerminalOverlay';
-import type { Lang, ThemeMode } from './data/portfolioData';
+import type { Lang } from './data/portfolioData';
 import { PROJECTS } from './data/portfolioData';
-
-const THEMES: ThemeMode[] = ['classic', 'amber', 'green'];
 
 export function App() {
   const [lang, setLang] = useState<Lang>('en');
-  const [theme, setTheme] = useState<ThemeMode>('classic');
   const [crtEnabled, setCrtEnabled] = useState(true);
   const [cliOpen, setCliOpen] = useState(false);
   const [activeSkill, setActiveSkill] = useState<string | null>(null);
@@ -27,10 +24,6 @@ export function App() {
   const spineProjects = PROJECTS.filter((p) => p.featuredOnSpine);
   const selectedProject =
     PROJECTS.find((p) => p.slug === selectedSlug) ?? null;
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-  }, [theme]);
 
   // Lenis smooth scrolling
   useEffect(() => {
@@ -113,10 +106,6 @@ export function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const handleCycleTheme = () => {
-    setTheme((prev) => THEMES[(THEMES.indexOf(prev) + 1) % THEMES.length]);
-  };
-
   return (
     <div className="relative min-h-screen bg-[var(--bg)] text-[var(--fg)]">
       <CRTOverlay enabled={crtEnabled} />
@@ -124,8 +113,6 @@ export function App() {
       <Navbar
         lang={lang}
         onToggleLang={() => setLang((l) => (l === 'en' ? 'tr' : 'en'))}
-        theme={theme}
-        onCycleTheme={handleCycleTheme}
         onOpenCli={() => setCliOpen(true)}
       />
 
@@ -139,7 +126,6 @@ export function App() {
 
         <AboutSection
           lang={lang}
-          theme={theme}
           activeSkill={activeSkill}
           onSelectSkill={setActiveSkill}
         />
@@ -171,8 +157,6 @@ export function App() {
         onClose={() => setCliOpen(false)}
         lang={lang}
         onSetLang={setLang}
-        theme={theme}
-        onSetTheme={setTheme}
         crtEnabled={crtEnabled}
         onSetCrt={setCrtEnabled}
         onOpenProject={handleSelectProject}
