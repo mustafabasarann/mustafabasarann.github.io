@@ -243,3 +243,86 @@
     padding-inline: 1.15rem;
   }
 }
+
+/* Zero-lag Phosphor Cyan pointer glow & interactive hover ring */
+.cursor-glow-root {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 9500;
+  opacity: 0;
+  transition: opacity 0.14s ease;
+  will-change: transform;
+}
+
+.cursor-glow-root[data-visible="true"] {
+  opacity: 1;
+}
+
+.cursor-glow-aura {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 48px;
+  height: 48px;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(0, 240, 255, 0.14) 0%,
+    rgba(0, 240, 255, 0.05) 45%,
+    transparent 72%
+  );
+  transition:
+    width 0.18s ease,
+    height 0.18s ease,
+    opacity 0.18s ease;
+}
+
+.cursor-glow-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 18px;
+  height: 18px;
+  transform: translate(-50%, -50%) scale(1);
+  border-radius: 9999px;
+  border: 1px solid var(--accent-border);
+  background-color: transparent;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.22);
+  transition:
+    width 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.16s ease,
+    background-color 0.16s ease,
+    box-shadow 0.18s ease,
+    transform 0.12s ease;
+}
+
+.cursor-glow-root[data-hover="true"] .cursor-glow-aura {
+  width: 64px;
+  height: 64px;
+  background: radial-gradient(
+    circle,
+    rgba(0, 240, 255, 0.22) 0%,
+    rgba(0, 240, 255, 0.08) 48%,
+    transparent 75%
+  );
+}
+
+.cursor-glow-root[data-hover="true"] .cursor-glow-ring {
+  width: 32px;
+  height: 32px;
+  border-color: var(--accent);
+  background-color: var(--accent-dim);
+  box-shadow:
+    0 0 16px rgba(0, 240, 255, 0.42),
+    inset 0 0 8px rgba(0, 240, 255, 0.16);
+}
+
+.cursor-glow-root[data-down="true"] .cursor-glow-ring {
+  transform: translate(-50%, -50%) scale(0.86);
+}

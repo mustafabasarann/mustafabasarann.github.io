@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { ArchiveSection } from './components/ArchiveSection';
 import { CRTOverlay } from './components/CRTOverlay';
+import { CursorGlow } from './components/CursorGlow';
 import { ExperienceSection } from './components/ExperienceSection';
 import { FooterSection } from './components/FooterSection';
 import { HeroSection } from './components/HeroSection';
@@ -109,6 +110,7 @@ export function App() {
   return (
     <div className="relative min-h-screen bg-[var(--bg)] text-[var(--fg)]">
       <CRTOverlay enabled={crtEnabled} />
+      <CursorGlow />
 
       <Navbar
         lang={lang}
