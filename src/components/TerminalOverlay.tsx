@@ -160,15 +160,16 @@ export function TerminalOverlay({
       output = `${PROFILE.name}\n${PROFILE.university[lang]} — ${PROFILE.degree[lang]} (GPA ${PROFILE.gpa})\n\n${PROFILE.bio[lang]}`;
     } else if (cmd === 'cv') {
       if (arg === 'en' || arg === 'tr') {
-        const filename =
-          arg === 'en' ? 'Mustafa_Basaran_CV_EN.pdf' : 'Mustafa_Basaran_CV_TR.pdf';
-        window.open(`/cv/${filename}`, '_blank', 'noopener,noreferrer');
-        output = `Opened /cv/${filename} in a new tab.`;
+        const page = arg === 'en' ? 'en.html' : 'tr.html';
+        window.open(`/cv/${page}`, '_blank', 'noopener,noreferrer');
+        output = `Opened /cv/${page} in a new tab.`;
       } else {
         output = [
-          'AVAILABLE RESUME PDFs:',
-          '  EN : https://mustafabasarann.github.io/cv/Mustafa_Basaran_CV_EN.pdf  (run "cv en")',
-          '  TR : https://mustafabasarann.github.io/cv/Mustafa_Basaran_CV_TR.pdf  (run "cv tr")',
+          'AVAILABLE RESUMES:',
+          '  EN (Web) : https://mustafabasarann.github.io/cv/en.html  (run "cv en")',
+          '  TR (Web) : https://mustafabasarann.github.io/cv/tr.html  (run "cv tr")',
+          '  EN (PDF) : https://mustafabasarann.github.io/cv/Mustafa_Basaran_CV_EN.pdf',
+          '  TR (PDF) : https://mustafabasarann.github.io/cv/Mustafa_Basaran_CV_TR.pdf',
         ].join('\n');
       }
     } else if (cmd === 'contact') {

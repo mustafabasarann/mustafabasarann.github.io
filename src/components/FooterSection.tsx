@@ -68,7 +68,7 @@ export function FooterSection({ lang, onOpenCli }: FooterSectionProps) {
         <span>{copy.rights}</span>
         <div className="flex flex-wrap items-center gap-3">
           <a
-            href="/cv/Mustafa_Basaran_CV_EN.pdf"
+            href="/cv/en.html"
             target="_blank"
             rel="noopener noreferrer"
             className="text-[var(--fg)] hover:text-[var(--accent)] transition-colors"
@@ -76,7 +76,7 @@ export function FooterSection({ lang, onOpenCli }: FooterSectionProps) {
             [CV EN ↗]
           </a>
           <a
-            href="/cv/Mustafa_Basaran_CV_TR.pdf"
+            href="/cv/tr.html"
             target="_blank"
             rel="noopener noreferrer"
             className="text-[var(--fg)] hover:text-[var(--accent)] transition-colors"

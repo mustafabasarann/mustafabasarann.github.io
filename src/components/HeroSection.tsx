@@ -76,7 +76,7 @@ export function HeroSection({
               [{UI_COPY[lang].nav.projects} ↓]
             </a>
             <a
-              href="/cv/Mustafa_Basaran_CV_EN.pdf"
+              href="/cv/en.html"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-[40px] items-center border border-[var(--fg)]/45 px-3 py-1.5 text-[var(--fg)] hover:border-[var(--accent-border)] hover:text-[var(--accent)] transition-colors"
@@ -84,7 +84,7 @@ export function HeroSection({
               [CV: EN ↗]
             </a>
             <a
-              href="/cv/Mustafa_Basaran_CV_TR.pdf"
+              href="/cv/tr.html"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-[40px] items-center border border-[var(--fg)]/45 px-3 py-1.5 text-[var(--fg)] hover:border-[var(--accent-border)] hover:text-[var(--accent)] transition-colors"

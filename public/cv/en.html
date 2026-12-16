@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mustafa Basaran — CV (EN)</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 210mm;
+        background: #ffffff;
+        color: #111827;
+        font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+        font-size: 9.6pt;
+        line-height: 1.4;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .page {
+        width: 210mm;
+        height: 297mm;
+        padding: 12mm 14mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 9px;
+      }
+
+      a {
+        color: #0f4c81;
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      /* Header */
+      .header {
+        border-bottom: 1.5px solid #111827;
+        padding-bottom: 6px;
+        margin-bottom: 2px;
+      }
+
+      .name {
+        margin: 0;
+        font-size: 20pt;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        color: #0b1220;
+        line-height: 1.1;
+      }
+
+      .contact-row {
+        margin-top: 3px;
+        font-size: 8.8pt;
+        color: #374151;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 8px;
+      }
+
+      .sep {
+        color: #9ca3af;
+      }
+
+      /* Sections */
+      .section {
+        margin-bottom: 2px;
+      }
+
+      .section-title {
+        margin: 0 0 5px 0;
+        font-size: 9.8pt;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: #0b1220;
+        border-bottom: 1px solid #cbd5e1;
+        padding-bottom: 2px;
+      }
+
+      .summary {
+        margin: 0;
+        font-size: 9.2pt;
+        color: #1f2937;
+        line-height: 1.4;
+      }
+
+      /* Experience & Projects */
+      .item {
+        margin-bottom: 7px;
+      }
+
+      .item:last-child {
+        margin-bottom: 0;
+      }
+
+      .item-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+      }
+
+      .item-title {
+        font-weight: 700;
+        font-size: 9.6pt;
+        color: #0b1220;
+      }
+
+      .item-sub {
+        font-weight: 600;
+        color: #374151;
+      }
+
+      .item-meta {
+        font-size: 8.6pt;
+        color: #4b5563;
+        white-space: nowrap;
+      }
+
+      ul.bullets {
+        margin: 3px 0 0 0;
+        padding-left: 15px;
+      }
+
+      ul.bullets li {
+        margin-bottom: 2.5px;
+        font-size: 9.1pt;
+        color: #1f2937;
+        line-height: 1.38;
+      }
+
+      .proj-row {
+        margin-bottom: 5px;
+        font-size: 9.1pt;
+        line-height: 1.38;
+        color: #1f2937;
+      }
+
+      .proj-row:last-child {
+        margin-bottom: 0;
+      }
+
+      .proj-name {
+        font-weight: 700;
+        color: #0b1220;
+      }
+
+      /* Skills */
+      .skills-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 3.5px;
+        font-size: 9.1pt;
+        line-height: 1.38;
+      }
+
+      .skill-label {
+        font-weight: 700;
+        color: #0b1220;
+      }
+
+      /* Education & Activities */
+      .edu-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+        font-size: 9.2pt;
+      }
+
+      .act-row {
+        margin-top: 3.5px;
+        font-size: 8.95pt;
+        color: #1f2937;
+      }
+    
+  @media print {
+    html, body {
+      width: 210mm !important;
+      background: #ffffff !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .cv-toolbar {
+      display: none !important;
+    }
+    .cv-stage {
+      padding: 0 !important;
+      margin: 0 !important;
+      display: block !important;
+    }
+    .page {
+      box-shadow: none !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+    }
+  }
+
+  @media screen {
+    html, body {
+      width: 100% !important;
+      background: #16160e;
+      min-height: 100vh;
+    }
+    .cv-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      background: rgba(22, 22, 14, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(228, 228, 228, 0.16);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+      font-size: 12px;
+      line-height: 1.4;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #e4e4e4;
+    }
+    .cv-toolbar-title {
+      color: #949495;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .cv-toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .cv-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border: 1px solid rgba(228, 228, 228, 0.35);
+      color: #e4e4e4;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .cv-btn:hover {
+      border-color: rgba(0, 240, 255, 0.55);
+      color: #00F0FF;
+      text-decoration: none;
+    }
+    .cv-btn-primary {
+      border-color: rgba(0, 240, 255, 0.45);
+      background: rgba(0, 240, 255, 0.12);
+      color: #00F0FF;
+      font-weight: 700;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.12);
+    }
+    .cv-btn-primary:hover {
+      background: #00F0FF;
+      color: #16160e;
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.35);
+    }
+    .cv-btn-active {
+      border-color: rgba(0, 240, 255, 0.4);
+      color: #00F0FF;
+    }
+    .cv-stage {
+      display: flex;
+      justify-content: center;
+      padding: 28px 16px 48px;
+    }
+    .page {
+      background: #ffffff;
+      width: 210mm;
+      max-width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(228, 228, 228, 0.12);
+      border-radius: 2px;
+    }
+    @media (max-width: 820px) {
+      .cv-toolbar {
+        padding: 10px 12px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .cv-stage {
+        padding: 14px 8px 32px;
+      }
+      .page {
+        width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+        padding: 16px 14px !important;
+      }
+    }
+  }
+
+</style>
+  </head>
+  <body>
+<nav class="cv-toolbar" aria-label="CV Navigation">
+  <span class="cv-toolbar-title">MUSTAFA BAŞARAN // CV</span>
+  <div class="cv-toolbar-actions">
+    <a href="./en.html" class="cv-btn cv-btn-active">[EN]</a>
+    <a href="./tr.html" class="cv-btn">[TR]</a>
+    <a href="./Mustafa_Basaran_CV_EN.pdf" download class="cv-btn cv-btn-primary">[Download PDF ↓]</a>
+    <a href="/" class="cv-btn">[← Portfolio]</a>
+  </div>
+</nav>
+<main class="cv-stage">
+    <main class="page">
+      <header class="header">
+        <h1 class="name">MUSTAFA BAŞARAN</h1>
+        <div class="contact-row">
+          <span>Kocaeli / Istanbul, Türkiye</span>
+          <span class="sep">|</span>
+          <span>+90 530 711 35 23</span>
+          <span class="sep">|</span>
+          <a href="mailto:mustafabasaran329@gmail.com" target="_blank" rel="noopener noreferrer">mustafabasaran329@gmail.com</a>
+        </div>
+        <div class="contact-row" style="margin-top: 2px;">
+          <a href="https://github.com/mustafabasarann" target="_blank" rel="noopener noreferrer">github.com/mustafabasarann</a>
+          <span class="sep">|</span>
+          <a href="https://mustafabasarann.github.io" target="_blank" rel="noopener noreferrer">mustafabasarann.github.io</a>
+          <span class="sep">|</span>
+          <a href="https://www.linkedin.com/in/mustafa-ba%C5%9Faran-827b0117b" target="_blank" rel="noopener noreferrer">linkedin.com/in/mustafa-başaran</a>
+        </div>
+      </header>
+
+      <section class="section">
+        <h2 class="section-title">Summary</h2>
+        <p class="summary">
+          4th-year Computer Engineering student building full-stack web platforms, multi-agent AI/RAG systems, and real-time computer vision applications. Experienced in developing FastAPI/React financial software at Intertech, leading TEKNOFEST autonomous air-defense software, and auditing LLM code outputs for xAI Grok.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Experience</h2>
+
+        <div class="item">
+          <div class="item-head">
+            <div>
+              <span class="item-title">Software Engineering Intern</span>
+              <span class="item-sub"> — Intertech</span>
+              <span class="sep">·</span>
+              <a href="https://github.com/mustafabasarann/MoneyFast" target="_blank" rel="noopener noreferrer">[MoneyFast]</a>
+            </div>
+            <span class="item-meta">Aug 2026 – Sep 2026 · Istanbul, Türkiye</span>
+          </div>
+          <ul class="bullets">
+            <li>Developed end-to-end features for a multi-agent personal financial advisor across FastAPI, PostgreSQL, React, TypeScript, LangGraph, RAG, and MCP.</li>
+            <li>Extended multi-agent query routing and tool integrations, and built data pipelines feeding corporate news and filings into the RAG knowledge base.</li>
+            <li>Delivered portfolio risk analysis, stress testing, investor suitability profiling, and unified reporting across web, chat, and PDF views.</li>
+            <li>Strengthened authentication security, wrote automated Pytest suites, resolved responsive UI defects, and contributed to shared Docker dev workflows.</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <div class="item-head">
+            <div>
+              <span class="item-title">Software Team Lead</span>
+              <span class="item-sub"> — KIRAY Air Defense (TEKNOFEST)</span>
+              <span class="sep">·</span>
+              <a href="https://github.com/mustafabasarann/KIRAY2026" target="_blank" rel="noopener noreferrer">[KIRAY2026]</a>
+            </div>
+            <span class="item-meta">Oct 2024 – Mar 2026 · Kocaeli, Türkiye</span>
+          </div>
+          <ul class="bullets">
+            <li>Led team software architecture, GitHub branch workflows, code reviews, and technical mentoring for an autonomous air-defense system.</li>
+            <li>Trained and optimized custom YOLO models with NVIDIA TensorRT and integrated ByteTrack/BoT-SORT tracking with autonomous friend-or-foe (IFF) engagement logic.</li>
+            <li>Migrated embedded turret control from ESP8266 to Teensy 4.1 and implemented dual-axis PID motor control for smooth target tracking.</li>
+            <li>Rebuilt the Ground Control Station in PySide6 with live video streaming, software-defined No-Fire Zones, manual overrides, and emergency stop controls.</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <div class="item-head">
+            <div>
+              <span class="item-title">AI Tutor (Freelance)</span>
+              <span class="item-sub"> — xAI</span>
+            </div>
+            <span class="item-meta">Jan 2026 – Jul 2026 · Remote (US)</span>
+          </div>
+          <ul class="bullets">
+            <li>Created RLHF datasets to improve Grok's coding accuracy, reasoning quality, and alignment.</li>
+            <li>Audited model outputs across algorithms and data structures to identify logical errors and reduce hallucinations.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Selected Projects</h2>
+
+        <div class="proj-row">
+          <span class="proj-name">SteelPipe Mechanical Property Predictor (Senior Capstone)</span>
+          <span class="sep">·</span>
+          <a href="https://github.com/mustafabasarann/steelpipe-capstone" target="_blank" rel="noopener noreferrer">[GitHub]</a> —
+          Leakage-free ML pipeline predicting tensile and yield strength of industrial steel pipes using XGBoost, LightGBM, IsolationForest anomaly detection, and a Streamlit decision-support UI.
+        </div>
+
+        <div class="proj-row">
+          <span class="proj-name">AgroAI — Offline VLM Autonomous Agricultural Robot</span>
+          <span class="sep">·</span>
+          <a href="https://github.com/mustafabasarann/agroai-vlm-based-autonomous-robot" target="_blank" rel="noopener noreferrer">[GitHub]</a> —
+          Autonomous rover running quantized on-device Vision-Language Models on Raspberry Pi 4 for fully offline perception and navigation.
+        </div>
+
+        <div class="proj-row">
+          <span class="proj-name">NLPTRIO — Turkish Euphemism Detection</span>
+          <span class="sep">·</span>
+          <a href="https://github.com/mustafabasarann/NLPTRIO" target="_blank" rel="noopener noreferrer">[GitHub]</a> —
+          Dataset auditing, preprocessing, and group-disjoint cross-validation for ambiguity-aware masked BERTurk fine-tuning.
+        </div>
+
+        <div class="proj-row">
+          <span class="proj-name">RecipeLang — Custom DSL &amp; Interpreter</span>
+          <span class="sep">·</span>
+          <a href="https://github.com/mustafabasarann/gtu-cse/tree/master/cse341" target="_blank" rel="noopener noreferrer">[GitHub]</a> —
+          Domain-specific language built from scratch in Python with a lexer, recursive-descent parser, AST, static type checker, and interpreter.
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+          <div><span class="skill-label">Languages:</span> Python, C, C++, TypeScript, Java, SQL, HTML/CSS</div>
+          <div><span class="skill-label">AI Agents, ML &amp; Vision:</span> LangGraph, RAG, MCP, RLHF, Prompt Engineering, YOLO, TensorRT, OpenCV, ByteTrack, BoT-SORT, XGBoost, LightGBM, Scikit-learn, PyTorch, HuggingFace</div>
+          <div><span class="skill-label">Full-Stack &amp; UI:</span> FastAPI, PostgreSQL, SQLAlchemy, REST APIs, React, TailwindCSS, PySide6 (Qt), Streamlit</div>
+          <div><span class="skill-label">Embedded &amp; DevOps:</span> Teensy 4.1, Arduino, Raspberry Pi 4, PID Control, Linux, Docker, Git/GitHub, Pytest, Vitest, Playwright</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Education, Honors &amp; Activities</h2>
+        <div class="edu-row">
+          <div>
+            <strong>Gebze Technical University</strong> — B.Sc. in Computer Engineering (4th Year) · <strong>GPA: 2.88 / 4.0</strong>
+          </div>
+          <span class="item-meta">Sep 2022 – Present · Kocaeli, Türkiye</span>
+        </div>
+        <div class="act-row">
+          <strong>Languages:</strong> Turkish (Native), English (YÖKDİL 80/100) <span class="sep">|</span>
+          <strong>TÜBİTAK 2209-A:</strong> Co-Lead, Microalgae Biochar Research Project <span class="sep">|</span>
+          <strong>Web Designer:</strong> GTU Robotics Club (<a href="https://www.gturobotik.com/" target="_blank" rel="noopener noreferrer">gturobotik.com</a>, Oct 2024 – Oct 2025)
+        </div>
+      </section>
+    </main>
+  </main>
+</body>
+</html>
