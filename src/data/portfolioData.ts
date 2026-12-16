@@ -876,7 +876,7 @@ export const PROJECTS: ProjectDossier[] = [
     ],
     stack: ['Python', 'BERTurk'],
     asciiMode: 'bert',
-    repoUrl: 'https://github.com/sametalkan7/NLPTRIO',
+    repoUrl: 'https://github.com/mustafabasarann/NLPTRIO',
     visibility: 'PUBLIC',
   },
   {
