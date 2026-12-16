@@ -32,7 +32,7 @@ export function ExperienceSection({ lang, activeSkill }: ExperienceSectionProps)
           </h2>
         </div>
         {activeSkill && (
-          <div className="bg-[var(--grey)] px-2.5 py-1 text-xs font-bold text-[var(--bg)] uppercase">
+          <div className="border border-[var(--accent-border)] bg-[var(--accent-dim)] px-2.5 py-1 text-xs font-bold text-[var(--accent)] uppercase accent-text-glow">
             {copy.matchingFilter}: {activeSkill}
           </div>
         )}
@@ -98,8 +98,8 @@ export function ExperienceSection({ lang, activeSkill }: ExperienceSectionProps)
                           className={`border px-1.5 py-0.5 text-[11px] uppercase ${
                             activeSkill &&
                             tech.toLowerCase() === activeSkill.toLowerCase()
-                              ? 'border-[var(--fg)] bg-[var(--fg)] text-[var(--bg)] font-bold'
-                              : 'border-[var(--fg)]/25 text-[var(--fg-dim)]'
+                              ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--bg)] font-bold accent-glow'
+                              : 'border-[var(--accent-border)] bg-[var(--accent-dim)] text-[var(--accent)]'
                           }`}
                         >
                           {tech}
@@ -112,7 +112,7 @@ export function ExperienceSection({ lang, activeSkill }: ExperienceSectionProps)
                         href={exp.link.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex min-h-[36px] items-center text-xs font-bold uppercase bg-[var(--fg)] text-[var(--bg)] px-2.5 py-1 hover:bg-[var(--grey)] transition-colors"
+                        className="inline-flex min-h-[36px] items-center text-xs font-bold uppercase bg-[var(--accent)] text-[var(--bg)] px-2.5 py-1 hover:bg-[var(--accent-hover)] accent-glow transition-colors"
                       >
                         [{exp.link.label} ↗]
                       </a>

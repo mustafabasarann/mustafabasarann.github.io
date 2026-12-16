@@ -51,7 +51,7 @@ export function ProjectDossierModal({
         <button
           type="button"
           onClick={onClose}
-          className="min-h-[40px] sm:min-h-[32px] bg-[var(--fg)] px-3 py-1 text-xs md:text-sm font-bold text-[var(--bg)] hover:bg-[var(--grey)] transition-colors"
+          className="min-h-[40px] sm:min-h-[32px] bg-[var(--accent)] px-3 py-1 text-xs md:text-sm font-bold text-[var(--bg)] hover:bg-[var(--accent-hover)] accent-glow transition-colors"
         >
           {copy.back}
         </button>
@@ -60,7 +60,7 @@ export function ProjectDossierModal({
           <button
             type="button"
             onClick={() => onSelect(prevProj.slug)}
-            className="min-h-[40px] sm:min-h-[32px] border border-[var(--fg)]/45 px-2.5 py-1 hover:bg-[var(--grey)] hover:text-[var(--bg)]"
+            className="min-h-[40px] sm:min-h-[32px] border border-[var(--fg)]/45 px-2.5 py-1 hover:border-[var(--accent-border)] hover:text-[var(--accent)] transition-colors"
           >
             {copy.prev}
           </button>
@@ -70,7 +70,7 @@ export function ProjectDossierModal({
           <button
             type="button"
             onClick={() => onSelect(nextProj.slug)}
-            className="min-h-[40px] sm:min-h-[32px] border border-[var(--fg)]/45 px-2.5 py-1 hover:bg-[var(--grey)] hover:text-[var(--bg)]"
+            className="min-h-[40px] sm:min-h-[32px] border border-[var(--fg)]/45 px-2.5 py-1 hover:border-[var(--accent-border)] hover:text-[var(--accent)] transition-colors"
           >
             {copy.next}
           </button>
@@ -114,7 +114,7 @@ export function ProjectDossierModal({
                 {project.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="border border-[var(--fg)]/35 px-2 py-0.5 text-[11px] uppercase"
+                    className="tech-badge px-2 py-0.5 text-[11px] uppercase"
                   >
                     {tech}
                   </span>
@@ -128,7 +128,7 @@ export function ProjectDossierModal({
                   href={project.repoUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex min-h-[42px] items-center justify-center w-full bg-[var(--fg)] py-2 text-center text-xs md:text-sm font-bold uppercase text-[var(--bg)] hover:bg-[var(--grey)] transition-colors"
+                  className="flex min-h-[42px] items-center justify-center w-full bg-[var(--accent)] py-2 text-center text-xs md:text-sm font-bold uppercase text-[var(--bg)] hover:bg-[var(--accent-hover)] accent-glow transition-colors"
                 >
                   {copy.sourceCode}
                 </a>

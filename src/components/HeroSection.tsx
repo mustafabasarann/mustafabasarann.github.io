@@ -62,7 +62,7 @@ export function HeroSection({
             <button
               type="button"
               onClick={() => onSelectProject(activeProject.slug)}
-              className="shrink-0 bg-[var(--grey)] px-2 py-0.5 font-bold uppercase text-[var(--bg)] hover:bg-[var(--fg)] transition-colors"
+              className="shrink-0 bg-[var(--accent)] px-2.5 py-0.5 font-bold uppercase text-[var(--bg)] hover:bg-[var(--accent-hover)] accent-glow transition-colors"
             >
               {copy.inspectCta} ↗
             </button>
@@ -71,14 +71,14 @@ export function HeroSection({
           <div className="flex flex-wrap items-center gap-3 text-xs uppercase tracking-wider">
             <a
               href="#projects"
-              className="inline-flex min-h-[40px] items-center border border-[var(--fg)]/60 px-3.5 py-1.5 hover:bg-[var(--fg)] hover:text-[var(--bg)] transition-colors"
+              className="inline-flex min-h-[40px] items-center border border-[var(--accent-border)] bg-[var(--accent-dim)] px-3.5 py-1.5 font-bold text-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--bg)] accent-glow transition-colors"
             >
               [{UI_COPY[lang].nav.projects} ↓]
             </a>
             <button
               type="button"
               onClick={onOpenCli}
-              className="inline-flex min-h-[40px] items-center border border-[var(--fg)]/40 px-3.5 py-1.5 text-[var(--grey)] hover:border-[var(--fg)] hover:text-[var(--fg)] transition-colors"
+              className="inline-flex min-h-[40px] items-center border border-[var(--fg)]/40 px-3.5 py-1.5 text-[var(--grey)] hover:border-[var(--accent-border)] hover:text-[var(--accent)] transition-colors"
             >
               [&gt;_ Terminal / Ctrl+K]
             </button>
@@ -107,10 +107,10 @@ export function HeroSection({
                       ? 'rotate(0deg) translateY(-8px)'
                       : `rotate(${baseTilt}deg)`,
                   }}
-                  className={`relative h-full w-[54px] xl:w-[60px] border-2 border-[var(--fg)] bg-[var(--bg)]/95 spine-glow flex flex-col items-center justify-between py-3.5 px-1 transition-all duration-300 ${
+                  className={`relative h-full w-[54px] xl:w-[60px] border-2 bg-[var(--bg)]/95 spine-glow flex flex-col items-center justify-between py-3.5 px-1 transition-all duration-300 ${
                     isHovered
-                      ? 'bg-[var(--fg)] text-[var(--bg)]'
-                      : 'text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)]'
+                      ? 'border-[var(--accent)] bg-[var(--fg)] text-[var(--bg)]'
+                      : 'border-[var(--fg)] text-[var(--fg)] hover:border-[var(--accent)] hover:bg-[var(--fg)] hover:text-[var(--bg)]'
                   }`}
                   aria-label={`Inspect ${proj.title[lang]}`}
                 >

@@ -260,14 +260,14 @@ export function TerminalOverlay({
             <button
               type="button"
               onClick={() => runCommand('neofetch')}
-              className="min-h-[38px] sm:min-h-[28px] border border-[var(--fg)]/40 px-2.5 py-0.5 hover:bg-[var(--grey)] hover:text-[var(--bg)]"
+              className="min-h-[38px] sm:min-h-[28px] border border-[var(--fg)]/40 px-2.5 py-0.5 hover:border-[var(--accent-border)] hover:text-[var(--accent)] transition-colors"
             >
               [neofetch]
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[38px] sm:min-h-[28px] bg-[var(--fg)] px-2.5 py-0.5 font-bold text-[var(--bg)] hover:bg-[var(--grey)]"
+              className="min-h-[38px] sm:min-h-[28px] bg-[var(--accent)] px-2.5 py-0.5 font-bold text-[var(--bg)] hover:bg-[var(--accent-hover)] accent-glow transition-colors"
             >
               [ESC ×]
             </button>
@@ -283,7 +283,9 @@ export function TerminalOverlay({
             <div key={idx} className="space-y-1">
               {entry.cmd && (
                 <div className="text-[var(--grey)]">
-                  <span className="text-[var(--fg)] font-bold">mustafa@gtu:~$</span>{' '}
+                  <span className="text-[var(--accent)] font-bold accent-text-glow">
+                    mustafa@gtu:~$
+                  </span>{' '}
                   {entry.cmd}
                 </div>
               )}
@@ -300,7 +302,13 @@ export function TerminalOverlay({
           onSubmit={handleSubmit}
           className="border-t border-[var(--fg)]/35 px-4 py-2.5 flex items-center gap-2 text-xs sm:text-sm bg-[var(--bg-elevated)]"
         >
-          <span className="font-bold shrink-0">mustafa@gtu:~$</span>
+          <span className="font-bold shrink-0 text-[var(--accent)] accent-text-glow">
+            mustafa@gtu:~$
+          </span>
+          <span
+            aria-hidden="true"
+            className="inline-block h-4 w-2 shrink-0 bg-[var(--accent)] animate-pulse accent-glow"
+          />
           <input
             ref={inputRef}
             type="text"
@@ -309,6 +317,7 @@ export function TerminalOverlay({
             onKeyDown={handleKeyDown}
             placeholder='type "help" or "open kiray-air-defense"...'
             aria-label="Terminal command input"
+            style={{ caretColor: 'var(--accent)' }}
             className="w-full bg-transparent text-[var(--fg)] placeholder:text-[var(--grey)]/70 focus:outline-none cursor-text"
           />
         </form>

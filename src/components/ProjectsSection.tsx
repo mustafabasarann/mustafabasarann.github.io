@@ -75,17 +75,14 @@ export function ProjectsSection({
               </div>
 
               <div className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--fg)]/15">
-                <div className="flex flex-wrap gap-1 text-[10px] uppercase text-[var(--grey)]">
+                <div className="flex flex-wrap gap-1 text-[10px] uppercase">
                   {proj.stack.slice(0, 4).map((t) => (
-                    <span
-                      key={t}
-                      className="border border-[var(--fg)]/20 px-1.5 py-0.5"
-                    >
+                    <span key={t} className="tech-badge px-1.5 py-0.5">
                       {t}
                     </span>
                   ))}
                 </div>
-                <span className="shrink-0 text-xs font-bold uppercase bg-[var(--grey)] text-[var(--bg)] px-2 py-1 group-hover:bg-[var(--fg)] transition-colors">
+                <span className="shrink-0 border border-[var(--accent-border)] bg-[var(--accent-dim)] text-[var(--accent)] text-xs font-bold uppercase px-2 py-1 group-hover:border-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-[var(--bg)] group-hover:shadow-[0_0_12px_rgba(0,240,255,0.28)] transition-colors">
                   {copy.openDossier}
                 </span>
               </div>

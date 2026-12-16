@@ -102,7 +102,7 @@ export function AboutSection({
                   <button
                     type="button"
                     onClick={() => onSelectSkill(null)}
-                    className="min-h-[34px] bg-[var(--fg)] px-2.5 py-0.5 font-bold text-[var(--bg)] hover:bg-[var(--grey)]"
+                    className="min-h-[34px] bg-[var(--accent)] px-2.5 py-0.5 font-bold text-[var(--bg)] hover:bg-[var(--accent-hover)] accent-glow transition-colors"
                   >
                     {activeSkill} ×
                   </button>
@@ -129,8 +129,8 @@ export function AboutSection({
                           onClick={() => onSelectSkill(isActive ? null : skill)}
                           className={`min-h-[36px] sm:min-h-0 px-2 py-0.5 text-xs transition-colors border ${
                             isActive
-                              ? 'border-[var(--fg)] bg-[var(--fg)] text-[var(--bg)] font-bold'
-                              : 'border-[var(--fg)]/25 text-[var(--fg)] hover:border-[var(--fg)] hover:bg-[var(--grey)] hover:text-[var(--bg)]'
+                              ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--bg)] font-bold accent-glow'
+                              : 'border-[var(--accent-border)] bg-[var(--accent-dim)] text-[var(--accent)] hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--bg)]'
                           }`}
                         >
                           {skill}

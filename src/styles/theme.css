@@ -9,6 +9,10 @@
   --glow: rgba(228, 228, 228, 0.1);
   --grey: rgba(148, 148, 149, 0.88);
   --pill-hover: #898989;
+  --accent: #00F0FF;
+  --accent-hover: #66F7FF;
+  --accent-dim: rgba(0, 240, 255, 0.12);
+  --accent-border: rgba(0, 240, 255, 0.35);
 }
 
 [data-theme="amber"] {
@@ -46,7 +50,8 @@
 
   ::selection {
     color: var(--bg);
-    background-color: var(--fg);
+    background-color: var(--accent);
+    text-shadow: none;
   }
 
   html {
@@ -197,6 +202,23 @@
     0 0 8px -2px var(--glow);
 }
 
+/* Subtle CRT Phosphor Cyan accent utilities (10% scoped accent) */
+.accent-glow {
+  box-shadow:
+    0 0 12px rgba(0, 240, 255, 0.24),
+    inset 0 0 6px rgba(0, 240, 255, 0.1);
+}
+
+.accent-text-glow {
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.42);
+}
+
+.tech-badge {
+  border: 1px solid var(--accent-border);
+  background-color: var(--accent-dim);
+  color: var(--accent);
+}
+
 /* Grey inline title highlight block */
 .highlight-title {
   background-color: var(--grey);
@@ -226,8 +248,10 @@
 }
 
 .footer-pill:hover {
-  background-color: var(--pill-hover);
+  border-color: var(--accent);
+  background-color: var(--accent);
   color: var(--bg);
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.26);
   padding-inline: 1.75rem;
 }
 

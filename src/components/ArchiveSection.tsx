@@ -41,8 +41,8 @@ export function ArchiveSection({ lang }: ArchiveSectionProps) {
               onClick={() => setFilter(c.id)}
               className={`min-h-[40px] sm:min-h-[30px] border px-2.5 py-1 transition-colors ${
                 filter === c.id
-                  ? 'border-[var(--fg)] bg-[var(--fg)] text-[var(--bg)] font-bold'
-                  : 'border-[var(--fg)]/40 text-[var(--fg)] hover:bg-[var(--grey)] hover:text-[var(--bg)]'
+                  ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--bg)] font-bold accent-glow'
+                  : 'border-[var(--fg)]/40 text-[var(--fg)] hover:border-[var(--accent-border)] hover:text-[var(--accent)]'
               }`}
             >
               [{lang === 'en' ? c.en : c.tr}]
@@ -74,12 +74,9 @@ export function ArchiveSection({ lang }: ArchiveSectionProps) {
             </div>
 
             <div className="mt-4 flex items-center justify-between gap-2 pt-1">
-              <div className="flex flex-wrap gap-1 text-[10px] uppercase text-[var(--grey)]">
+              <div className="flex flex-wrap gap-1 text-[10px] uppercase">
                 {item.tags.map((t) => (
-                  <span
-                    key={t}
-                    className="border border-[var(--fg)]/20 px-1.5 py-0.5"
-                  >
+                  <span key={t} className="tech-badge px-1.5 py-0.5">
                     {t}
                   </span>
                 ))}
@@ -90,7 +87,7 @@ export function ArchiveSection({ lang }: ArchiveSectionProps) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`Open ${item.title[lang]} on GitHub`}
-                className="relative z-10 inline-flex min-h-[38px] min-w-[38px] items-center justify-center bg-[var(--bg)] px-2 text-sm font-bold hover:bg-[var(--grey)] hover:text-[var(--bg)] transition-colors"
+                className="relative z-10 inline-flex min-h-[38px] min-w-[38px] items-center justify-center bg-[var(--bg)] px-2 text-sm font-bold hover:bg-[var(--accent-dim)] hover:text-[var(--accent)] accent-text-glow transition-colors"
               >
                 [↗]
               </a>
@@ -104,7 +101,7 @@ export function ArchiveSection({ lang }: ArchiveSectionProps) {
           href={`${PROFILE.github}?tab=repositories`}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex min-h-[40px] items-center px-3 py-1 text-sm md:text-base font-bold uppercase hover:bg-[var(--grey)] hover:text-[var(--bg)] transition-colors"
+          className="inline-flex min-h-[40px] items-center px-3 py-1 text-sm md:text-base font-bold uppercase hover:bg-[var(--accent-dim)] hover:text-[var(--accent)] accent-text-glow transition-colors"
         >
           <ScrambleText text={copy.viewAll} />
         </a>
